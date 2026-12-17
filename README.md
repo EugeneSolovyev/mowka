@@ -1,5 +1,20 @@
 # Mówka
 
+## Web hypothesis test
+
+`web/` contains a React/Vite first-session prototype for testing whether a Polish-speaking beginner can make early progress with Cyrillic. It introduces `МАМА`, `КОТ`, `ТОМ` and `Это мама`, then checks `МАМА` and `КОТ` again without pictures. The prototype keeps completion only in browser local storage; it has no account, analytics, microphone or backend. The target duration is about five minutes and still needs validation with learners.
+
+```sh
+cd web
+npm install
+npm run dev
+npm run typecheck
+npm test
+npm run build
+```
+
+For deployment to the owner's personal Vercel account, import this repository with **Root Directory** set to `web` and the Vite preset. A Vercel project has not been linked yet.
+
 Mówka is an iOS learning app for Polish-speaking adults beginning Russian. It combines gradual Cyrillic acquisition, short contextual lessons, private speaking practice and low-pressure games.
 
 ## Current status
@@ -42,3 +57,7 @@ python3 Scripts/validate_repository.py
 
 Swift builds and iOS UI tests require Xcode on macOS.
 
+
+## Development workflow
+
+`ai/README.md` is the entry point for the adapted AI development harness. It documents the current web and Swift boundaries, checks, review focus, and the distinction from the product scenario harness in `Harness/`.

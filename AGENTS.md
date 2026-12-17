@@ -1,15 +1,15 @@
-# Mówka iOS — agent instructions
+# Mówka — agent instructions
 
 ## Product intent
 
-Build a calm iOS application that helps Polish-speaking adults learn Russian from pre-A1. The first target learner does not know Cyrillic and feels uncomfortable speaking foreign languages. The app must create early, private success without streak pressure.
+Build a calm learning application that helps Polish-speaking adults learn Russian from pre-A1. The current hypothesis test is a React web prototype; the Swift/iOS foundation remains in the repository. The first target learner does not know Cyrillic and feels uncomfortable speaking foreign languages. The app must create early, private success without streak pressure.
 
 The canonical product requirements are in `docs/product-spec.md`. If implementation and the specification disagree, stop and resolve the requirement explicitly instead of silently inventing behavior.
 
 ## Non-negotiable principles
 
 - UI language in MVP: Polish (`pl-PL`). Target language: Russian (`ru`).
-- Minimum platform: iOS 17. Swift 6 and SwiftUI.
+- Current web prototype: React, TypeScript, Vite. Planned native client: iOS 17, Swift 6 and SwiftUI.
 - Cyrillic is introduced through meaningful words, never as a blocking alphabet exam.
 - Voice exercises always have a non-voice fallback.
 - ASR uncertainty is a technical outcome, never a learner failure.
@@ -70,3 +70,7 @@ Never call production ASR, analytics or network services from automated tests.
 
 Keep changes small, traceable and reversible. Do not add a dependency when a small protocol and standard framework are sufficient.
 
+
+## AI development harness
+
+Read `ai/README.md` for the project workflow, `ai/context/` for the current state, and the relevant `ai/standards/` before changing behavior. `ai/` governs development work; `Harness/` defines reproducible learning scenarios. The web prototype is a hypothesis test and does not imply completion of the full iOS requirements.

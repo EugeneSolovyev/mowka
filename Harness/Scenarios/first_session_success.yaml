@@ -15,6 +15,9 @@ expected:
   readWords:
     - fixture.word.mama
     - fixture.word.kot
+    - fixture.word.tom
+  readPhrases:
+    - fixture.phrase.eto_mama
   forbiddenEvents:
     - streak_lost
     - voice_required

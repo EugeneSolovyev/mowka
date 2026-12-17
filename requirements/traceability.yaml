@@ -10,3 +10,28 @@ status:
   PP-006: planned
   NFR-003: planned
 
+
+webPrototype:
+  catalogAudio:
+    test: web/src/WordAudio.test.tsx
+    limitations:
+      - prerecorded_synthetic_russian_mp3_on_request
+      - pronunciation_review_pending
+  adaptiveReading:
+    tests:
+      - web/src/adaptiveReading.test.ts
+      - web/src/ReadingPractice.test.tsx
+    covers:
+      - CYR-005: diagnostic_and_word_group_reading
+    limitations:
+      - local_results_only
+      - no_speech_or_full_mastery_evaluation
+  firstSession:
+    scenario: first_session_success
+    test: web/src/App.test.tsx
+    covers:
+      - ONB-001: no_account_flow_only
+      - CYR-005: mama_and_kot_recall_after_meaning_choice_and_tile_builder
+    limitations:
+      - no_audio_or_speech_exercise
+      - no_full_ios_ui_test

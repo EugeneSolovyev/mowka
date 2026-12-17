@@ -1,0 +1,252 @@
+[
+  {
+    "id": "word-01",
+    "ru": "КОТ",
+    "pl": "kot"
+  },
+  {
+    "id": "word-02",
+    "ru": "МАМА",
+    "pl": "mama"
+  },
+  {
+    "id": "word-03",
+    "ru": "СОБАКА",
+    "pl": "pies"
+  },
+  {
+    "id": "word-04",
+    "ru": "ДОМ",
+    "pl": "dom"
+  },
+  {
+    "id": "word-05",
+    "ru": "КНИГА",
+    "pl": "książka"
+  },
+  {
+    "id": "word-06",
+    "ru": "ЧАЙ",
+    "pl": "herbata"
+  },
+  {
+    "id": "word-07",
+    "ru": "ЯБЛОКО",
+    "pl": "jabłko"
+  },
+  {
+    "id": "word-08",
+    "ru": "ХЛЕБ",
+    "pl": "chleb"
+  },
+  {
+    "id": "word-09",
+    "ru": "МОЛОКО",
+    "pl": "mleko"
+  },
+  {
+    "id": "word-10",
+    "ru": "ВОДА",
+    "pl": "woda"
+  },
+  {
+    "id": "word-11",
+    "ru": "СТУЛ",
+    "pl": "krzesło"
+  },
+  {
+    "id": "word-12",
+    "ru": "СТОЛ",
+    "pl": "stół"
+  },
+  {
+    "id": "word-13",
+    "ru": "ДВЕРЬ",
+    "pl": "drzwi"
+  },
+  {
+    "id": "word-14",
+    "ru": "ОКНО",
+    "pl": "okno"
+  },
+  {
+    "id": "word-15",
+    "ru": "ЛАМПА",
+    "pl": "lampa"
+  },
+  {
+    "id": "word-16",
+    "ru": "ТЕЛЕФОН",
+    "pl": "telefon"
+  },
+  {
+    "id": "word-17",
+    "ru": "КАРАНДАШ",
+    "pl": "ołówek"
+  },
+  {
+    "id": "word-18",
+    "ru": "ТЕТРАДЬ",
+    "pl": "zeszyt"
+  },
+  {
+    "id": "word-19",
+    "ru": "РЮКЗАК",
+    "pl": "plecak"
+  },
+  {
+    "id": "word-20",
+    "ru": "ЧАСЫ",
+    "pl": "zegar"
+  },
+  {
+    "id": "word-21",
+    "ru": "ЧЕМОДАН",
+    "pl": "walizka"
+  },
+  {
+    "id": "word-22",
+    "ru": "ВЕЛОСИПЕД",
+    "pl": "rower"
+  },
+  {
+    "id": "word-23",
+    "ru": "ПОЕЗД",
+    "pl": "pociąg"
+  },
+  {
+    "id": "word-24",
+    "ru": "САМОЛЁТ",
+    "pl": "samolot"
+  },
+  {
+    "id": "word-25",
+    "ru": "ЛОДКА",
+    "pl": "łódka"
+  },
+  {
+    "id": "word-26",
+    "ru": "ОСТАНОВКА",
+    "pl": "przystanek"
+  },
+  {
+    "id": "word-27",
+    "ru": "ДЕРЕВО",
+    "pl": "drzewo"
+  },
+  {
+    "id": "word-28",
+    "ru": "ЦВЕТОК",
+    "pl": "kwiat"
+  },
+  {
+    "id": "word-29",
+    "ru": "СОЛНЦЕ",
+    "pl": "słońce"
+  },
+  {
+    "id": "word-30",
+    "ru": "ДОЖДЬ",
+    "pl": "deszcz"
+  },
+  {
+    "id": "word-31",
+    "ru": "СНЕГОВИК",
+    "pl": "bałwan"
+  },
+  {
+    "id": "word-32",
+    "ru": "ЛУНА",
+    "pl": "księżyc"
+  },
+  {
+    "id": "word-33",
+    "ru": "ЗВЕЗДА",
+    "pl": "gwiazda"
+  },
+  {
+    "id": "word-34",
+    "ru": "РЫБА",
+    "pl": "ryba"
+  },
+  {
+    "id": "word-35",
+    "ru": "ВОРОБЕЙ",
+    "pl": "wróbel"
+  },
+  {
+    "id": "word-36",
+    "ru": "ЗАЯЦ",
+    "pl": "zając"
+  },
+  {
+    "id": "word-37",
+    "ru": "МЫШЬ",
+    "pl": "mysz"
+  },
+  {
+    "id": "word-38",
+    "ru": "МЕДВЕДЬ",
+    "pl": "niedźwiedź"
+  },
+  {
+    "id": "word-39",
+    "ru": "ЛОШАДЬ",
+    "pl": "koń"
+  },
+  {
+    "id": "word-40",
+    "ru": "КОРОВА",
+    "pl": "krowa"
+  },
+  {
+    "id": "word-41",
+    "ru": "ОВЦА",
+    "pl": "owca"
+  },
+  {
+    "id": "word-42",
+    "ru": "КУРИЦА",
+    "pl": "kura"
+  },
+  {
+    "id": "word-43",
+    "ru": "ЯЙЦО",
+    "pl": "jajko"
+  },
+  {
+    "id": "word-44",
+    "ru": "СЫР",
+    "pl": "ser"
+  },
+  {
+    "id": "word-45",
+    "ru": "КАРТОФЕЛЬ",
+    "pl": "ziemniak"
+  },
+  {
+    "id": "word-46",
+    "ru": "МОРКОВЬ",
+    "pl": "marchew"
+  },
+  {
+    "id": "word-47",
+    "ru": "ПОМИДОР",
+    "pl": "pomidor"
+  },
+  {
+    "id": "word-48",
+    "ru": "БАНАН",
+    "pl": "banan"
+  },
+  {
+    "id": "word-49",
+    "ru": "АПЕЛЬСИН",
+    "pl": "pomarańcza"
+  },
+  {
+    "id": "word-50",
+    "ru": "АВТОБУС",
+    "pl": "autobus"
+  }
+]

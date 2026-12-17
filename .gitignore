@@ -9,3 +9,10 @@ xcuserdata/
 Harness/Reports/*
 !Harness/Reports/.gitkeep
 
+.DS_Store
+web/node_modules/
+web/dist/
+web/.vercel/
+.vercel/
+.vercel
+.env*

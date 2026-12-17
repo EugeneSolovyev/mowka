@@ -22,6 +22,21 @@
       "polishScaffold": "KOT",
       "audioAssetID": "fixture.audio.kot.normal",
       "skillTags": ["graphemeRecognition", "wholeWordReading", "lexicalMeaning"]
+    },
+    {
+      "id": "fixture.word.tom",
+      "russian": "ТОМ",
+      "stressMarked": "том",
+      "polishMeaning": "tom",
+      "polishScaffold": "TOM",
+      "skillTags": ["graphemeRecognition", "wholeWordReading", "lexicalMeaning"]
+    },
+    {
+      "id": "fixture.phrase.eto_mama",
+      "russian": "Это мама",
+      "stressMarked": "э́то ма́ма",
+      "polishMeaning": "To mama",
+      "skillTags": ["wholeWordReading", "lexicalMeaning"]
     }
   ],
   "exercises": [
@@ -43,6 +58,26 @@
       "payload": {
         "tiles": ["К", "О", "Т"],
         "answer": ["К", "О", "Т"]
+      }
+    },
+    {
+      "id": "fixture.exercise.tom.meaning",
+      "type": "meaningChoice",
+      "learningItemIDs": ["fixture.word.tom"],
+      "instructionPL": "Wybierz znaczenie słowa ТОМ.",
+      "payload": {
+        "choices": ["dom", "tom", "kot"],
+        "correct": "tom"
+      }
+    },
+    {
+      "id": "fixture.exercise.eto_mama.meaning",
+      "type": "meaningChoice",
+      "learningItemIDs": ["fixture.phrase.eto_mama"],
+      "instructionPL": "Wybierz znaczenie zdania Это мама.",
+      "payload": {
+        "choices": ["To mama", "To kot", "Mama czyta"],
+        "correct": "To mama"
       }
     }
   ]
