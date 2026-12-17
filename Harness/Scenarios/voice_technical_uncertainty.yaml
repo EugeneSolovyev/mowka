@@ -1,0 +1,17 @@
+id: voice_technical_uncertainty
+description: Low ASR confidence is treated as a technical outcome
+profile:
+  alphabetLevel: recognizesSome
+  speakingComfort: repeatSupported
+clock: 2026-01-15T10:00:00Z
+randomSeed: 104729
+contentPack: fixture.cyrillic.basics
+networkMode: online
+speechScript:
+  - exerciseID: fixture.exercise.read.eto_mama
+    result: technicalUncertainty
+expected:
+  masteryDecrease: false
+  nonVoiceFallbackVisible: true
+  feedbackKey: voice.could_not_hear
+

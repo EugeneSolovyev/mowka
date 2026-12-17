@@ -1,0 +1,16 @@
+id: returning_after_fourteen_days
+description: Returning learner is welcomed without punishment
+profile:
+  alphabetLevel: recognizesSome
+  speakingComfort: listenFirst
+clock: 2026-01-29T10:00:00Z
+lastSessionAt: 2026-01-15T10:00:00Z
+randomSeed: 104729
+contentPack: fixture.cyrillic.basics
+expected:
+  restorativeSessionOffered: true
+  rewardsPreserved: true
+  forbiddenCopyKeys:
+    - streak.lost
+    - return.guilt
+

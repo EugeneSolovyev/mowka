@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "packID": "fixture.cyrillic.basics",
+  "version": 1,
+  "locale": "pl-PL",
+  "targetLanguage": "ru",
+  "items": [
+    {
+      "id": "fixture.word.mama",
+      "russian": "МАМА",
+      "stressMarked": "мáма",
+      "polishMeaning": "mama",
+      "polishScaffold": "MAMA",
+      "audioAssetID": "fixture.audio.mama.normal",
+      "skillTags": ["graphemeRecognition", "wholeWordReading", "lexicalMeaning"]
+    },
+    {
+      "id": "fixture.word.kot",
+      "russian": "КОТ",
+      "stressMarked": "кот",
+      "polishMeaning": "kot",
+      "polishScaffold": "KOT",
+      "audioAssetID": "fixture.audio.kot.normal",
+      "skillTags": ["graphemeRecognition", "wholeWordReading", "lexicalMeaning"]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "fixture.exercise.mama.meaning",
+      "type": "meaningChoice",
+      "learningItemIDs": ["fixture.word.mama"],
+      "instructionPL": "Wybierz znaczenie słowa МАМА.",
+      "payload": {
+        "choices": ["mama", "kot", "dom"],
+        "correct": "mama"
+      }
+    },
+    {
+      "id": "fixture.exercise.kot.build",
+      "type": "tileBuilder",
+      "learningItemIDs": ["fixture.word.kot"],
+      "instructionPL": "Ułóż słowo kot po rosyjsku.",
+      "payload": {
+        "tiles": ["К", "О", "Т"],
+        "answer": ["К", "О", "Т"]
+      }
+    }
+  ]
+}
+

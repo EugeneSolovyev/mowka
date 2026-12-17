@@ -1,0 +1,59 @@
+schemaVersion: 1
+requirements:
+  - id: ONB-001
+    title: Complete onboarding without registration
+    priority: must
+    acceptance:
+      - onboarding_does_not_require_account
+      - microphone_denial_does_not_block
+    tests:
+      - FirstSessionUITests.testOnboardingWithoutAccount
+    fixtures:
+      - first_session_success
+
+  - id: CYR-005
+    title: First-session Cyrillic reading success
+    priority: must
+    acceptance:
+      - reads_at_least_two_words
+      - full_alphabet_completion_not_required
+    tests:
+      - FirstSessionUITests.testReadsMamaAndKot
+    fixtures:
+      - first_session_success
+
+  - id: VOICE-002
+    title: Safe speech feedback
+    priority: must
+    acceptance:
+      - technical_uncertainty_is_not_failure
+      - non_voice_fallback_is_available
+    tests:
+      - VoiceExerciseTests.testTechnicalUncertainty
+      - VoiceExerciseUITests.testNonVoiceFallback
+    fixtures:
+      - voice_technical_uncertainty
+
+  - id: PP-006
+    title: No punishment after a break
+    priority: must
+    acceptance:
+      - rewards_are_not_removed
+      - no_lost_streak_message
+    tests:
+      - ReturningLearnerUITests.testReturnAfterFourteenDays
+    fixtures:
+      - returning_after_fourteen_days
+
+  - id: NFR-003
+    title: Accessible core learning flow
+    priority: must
+    acceptance:
+      - voiceover_labels_exist
+      - dynamic_type_preserves_actions
+      - color_is_not_the_only_signal
+    tests:
+      - AccessibilityUITests.testFirstSession
+    fixtures:
+      - first_session_success
+

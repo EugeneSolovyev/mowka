@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mowka.app/schemas/content-pack.schema.json",
+  "title": "Mowka content pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "packID", "version", "locale", "targetLanguage", "items", "exercises"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "packID": { "type": "string", "pattern": "^[a-z0-9._-]+$" },
+    "version": { "type": "integer", "minimum": 1 },
+    "locale": { "const": "pl-PL" },
+    "targetLanguage": { "const": "ru" },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/learningItem" }
+    },
+    "exercises": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/exercise" }
+    }
+  },
+  "$defs": {
+    "learningItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "russian", "polishMeaning", "skillTags"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9._-]+$" },
+        "russian": { "type": "string", "minLength": 1 },
+        "stressMarked": { "type": ["string", "null"] },
+        "polishMeaning": { "type": "string", "minLength": 1 },
+        "polishScaffold": { "type": ["string", "null"] },
+        "audioAssetID": { "type": ["string", "null"] },
+        "skillTags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "exercise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "learningItemIDs", "instructionPL", "payload"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9._-]+$" },
+        "type": { "enum": ["meaningChoice", "tileBuilder", "mixedScriptDetector", "readAloud"] },
+        "learningItemIDs": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "instructionPL": { "type": "string", "minLength": 1 },
+        "payload": { "type": "object" }
+      }
+    }
+  }
+}
+

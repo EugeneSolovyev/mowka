@@ -1,0 +1,12 @@
+schemaVersion: 1
+policy:
+  mustRequirementNeedsTest: true
+  mustRequirementNeedsFixture: true
+  allowPlannedTestsDuringFoundation: true
+status:
+  ONB-001: planned
+  CYR-005: planned
+  VOICE-002: partial
+  PP-006: planned
+  NFR-003: planned
+

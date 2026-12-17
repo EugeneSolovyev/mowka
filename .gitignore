@@ -1,0 +1,11 @@
+.DS_Store
+.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.swiftpm/
+.idea/
+.vscode/
+Harness/Reports/*
+!Harness/Reports/.gitkeep
+
