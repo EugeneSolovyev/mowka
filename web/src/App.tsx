@@ -1,580 +1,506 @@
 import { useState } from 'react';
-import { PilotCheck } from './Pilot';
-import Catalog from './Catalog';
-import ReadingPractice from './ReadingPractice';
 import Navigation, { type Section } from './Navigation';
-import Alphabet from './Alphabet';
+import FirstSession from './FirstSession';
+import ReadingPractice from './ReadingPractice';
 import SearchGame from './SearchGame';
-import WordLetters from './WordLetters';
+import SkillLesson from './SkillLesson';
+import PictureQuiz from './PictureQuiz';
+import Library from './Library';
+import {
+  cards,
+  completeActivity,
+  localDate,
+  readProfile,
+  recordEvidence,
+  saveProfile,
+  unlocked,
+  type Profile,
+  type Skill,
+} from './learningProfile';
 import { readHistory } from './adaptiveReading';
-import content from '../../Content/fixtures/cyrillic-basics.json';
 
-type Step = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
-const STORAGE_KEY = 'mowka:first-session-complete';
-const mama = content.items.find(item => item.id === 'fixture.word.mama')!;
-const kot = content.items.find(item => item.id === 'fixture.word.kot')!;
-const tom = content.items.find(item => item.id === 'fixture.word.tom')!;
-const phrase = content.items.find(
-  item => item.id === 'fixture.phrase.eto_mama'
-)!;
-const meaningExercise = content.exercises.find(
-  item => item.id === 'fixture.exercise.mama.meaning'
-)!;
-const buildExercise = content.exercises.find(
-  item => item.id === 'fixture.exercise.kot.build'
-)!;
-const tomExercise = content.exercises.find(
-  item => item.id === 'fixture.exercise.tom.meaning'
-)!;
-const phraseExercise = content.exercises.find(
-  item => item.id === 'fixture.exercise.eto_mama.meaning'
-)!;
-const choices = meaningExercise.payload.choices!;
-const correctMeaning = meaningExercise.payload.correct!;
-const targetWord = buildExercise.payload.answer!.join('');
-const tiles = buildExercise.payload
-  .tiles!.map((letter, index) => ({ id: index, letter }))
-  .reverse();
+type Activity = 'first' | 'practice' | 'search' | 'quiz' | Skill;
+const cardNames: Record<string, string> = {
+  next: 'Następna lekcja',
+  progress: 'Postęp',
+  achievements: 'Osiągnięcia',
+  collection: 'Kolekcja',
+};
+const questions = [
+  {
+    key: 'goal',
+    title: 'Po co uczysz się rosyjskiego?',
+    options: ['Rozmowy z bliskimi', 'Podróże', 'Z ciekawości', 'Inny cel'],
+  },
+  {
+    key: 'russian',
+    title: 'Ile znasz rosyjskiego?',
+    options: ['Zaczynam od zera', 'Rozumiem niektóre słowa', 'Znam podstawy'],
+  },
+  {
+    key: 'cyrillic',
+    title: 'Jak czytasz cyrylicę?',
+    options: [
+      'Jeszcze nie czytam',
+      'Rozpoznaję niektóre litery',
+      'Czytam proste słowa',
+    ],
+  },
+] as const;
 
-function saveCompletion(completed: boolean): void {
-  try {
-    if (completed) localStorage.setItem(STORAGE_KEY, 'yes');
-    else localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    /* The lesson still works when storage is unavailable. */
-  }
+function Onboarding({
+  profile,
+  onSave,
+}: {
+  profile: Profile;
+  onSave: (profile: Profile) => void;
+}) {
+  const [draft, setDraft] = useState(profile);
+  const ready = questions.every(q =>
+    q.options.some(option => option === draft[q.key])
+  );
+  return (
+    <section className="page onboarding">
+      <span className="eyebrow">MÓWKA / NA POCZĄTEK</span>
+      <h1>Twój rosyjski</h1>
+      <p className="lead">
+        Kilka odpowiedzi pomoże dopasować początek nauki. Możesz je później
+        zmienić.
+      </p>
+      <form
+        onSubmit={event => {
+          event.preventDefault();
+          if (ready) onSave(draft);
+        }}
+      >
+        {questions.map(q => (
+          <fieldset className="panel" key={q.key}>
+            <legend>{q.title}</legend>
+            <div className="choice-list">
+              {q.options.map(option => (
+                <label className="radio-choice" key={option}>
+                  <input
+                    type="radio"
+                    name={q.key}
+                    checked={draft[q.key] === option}
+                    onChange={() => setDraft({ ...draft, [q.key]: option })}
+                  />
+                  <span>{option}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+        <button className="primary" type="submit" disabled={!ready}>
+          Zapisz i przejdź dalej →
+        </button>
+      </form>
+    </section>
+  );
 }
 
 export default function App() {
-  const [section, setSection] = useState<Section>('today');
+  const [profile, setProfile] = useState(readProfile);
+  const [section, setSection] = useState<Section>('cabinet');
+  const [activity, setActivity] = useState<Activity | null>(null);
+  const [panel, setPanel] = useState<
+    'onboarding' | 'settings' | 'cards' | null
+  >(() => {
+    const p = readProfile();
+    return p.goal && p.russian && p.cyrillic ? null : 'onboarding';
+  });
+  const [libraryCollection, setLibraryCollection] = useState(false);
   const [speed, setSpeed] = useState(() => {
     try {
-      return localStorage.getItem('mowka:audio-speed') === 'slow'
-        ? 'slow'
-        : 'normal';
+      return localStorage.getItem('mowka:audio-speed') === 'slow' ? 0.75 : 1;
     } catch {
-      return 'normal';
+      return 1;
     }
   });
+  function update(change: (p: Profile) => Profile) {
+    setProfile(previous => {
+      const next = change(previous);
+      saveProfile(next);
+      return next;
+    });
+  }
   function navigate(next: Section) {
     setSection(next);
+    setPanel(null);
+    setActivity(null);
+    setLibraryCollection(false);
     window.scrollTo?.(0, 0);
   }
-  function changeSpeed(value: string) {
+  function start(next: Activity) {
+    setActivity(next);
+    setPanel(null);
+    window.scrollTo?.(0, 0);
+  }
+  function closeActivity() {
+    setActivity(null);
+    window.scrollTo?.(0, 0);
+  }
+  function evidence(id: string, skill: Skill) {
+    update(p => recordEvidence(p, id, skill, localDate()));
+  }
+  function finish(id: string) {
+    update(p => completeActivity(p, id));
+  }
+  function openCollection() {
+    navigate('library');
+    setLibraryCollection(true);
+  }
+  function changeSpeed(value: number) {
     setSpeed(value);
     try {
-      localStorage.setItem('mowka:audio-speed', value);
+      localStorage.setItem(
+        'mowka:audio-speed',
+        value === 0.75 ? 'slow' : 'normal'
+      );
     } catch {
-      /* Storage is optional. */
+      /* Optional storage. */
     }
   }
-  const [step, setStep] = useState<Step>(0);
-  const [before, setBefore] = useState(0);
-  const [after, setAfter] = useState(0);
-  const [started, setStarted] = useState(0);
-  const [seconds, setSeconds] = useState(0);
-  const [answer, setAnswer] = useState('');
-  const [selectedTileIds, setSelectedTileIds] = useState<number[]>([]);
-  const [hint, setHint] = useState(false);
-  const [recallMama, setRecallMama] = useState('');
-  const [recallKot, setRecallKot] = useState('');
-
-  function advance(next: Step) {
-    if (next === 9) setStarted(Date.now());
-    if (next === 8)
-      setSeconds(Math.max(0, Math.round((Date.now() - started) / 1000)));
-    setAnswer('');
-    setSelectedTileIds([]);
-    setHint(false);
-    setStep(next);
-    if (next === 8) saveCompletion(true);
-    window.scrollTo?.(0, 0);
+  function moveCard(index: number, offset: number) {
+    update(p => {
+      const order = [...p.order];
+      [order[index], order[index + offset]] = [
+        order[index + offset],
+        order[index],
+      ];
+      return { ...p, order };
+    });
   }
+  const collected = unlocked(profile);
+  const mastered = collected.filter(
+    id => profile.evidence[id]?.reviewed
+  ).length;
+  const readingSessions = readHistory().sessions.length;
+  const next =
+    profile.activities.includes('first') ||
+    profile.cyrillic === 'Czytam proste słowa'
+      ? 'reading'
+      : 'first';
+  const achievements = [
+    {
+      name: 'Pierwszy krok',
+      earned: profile.activities.length > 0 || readingSessions > 0,
+    },
+    { name: 'Mała kolekcja', earned: collected.length >= 5 },
+    { name: 'Pamiętam słowo', earned: mastered > 0 },
+  ];
 
-  function restart() {
-    saveCompletion(false);
-    setBefore(0);
-    setAfter(0);
-    setRecallMama('');
-    setRecallKot('');
-    advance(0);
+  function renderContent() {
+    if (panel === 'onboarding')
+      return (
+        <Onboarding
+          profile={profile}
+          onSave={p => {
+            update(() => p);
+            setPanel(null);
+            navigate('cabinet');
+          }}
+        />
+      );
+    if (panel === 'settings')
+      return (
+        <section className="page">
+          <button className="back-button" onClick={() => setPanel(null)}>
+            ← Wróć
+          </button>
+          <span className="eyebrow">MÓWKA / OPCJE</span>
+          <h1>Ustawienia</h1>
+          <div className="panel">
+            <h2>Tempo nagrań</h2>
+            <div className="tab-strip">
+              {[1, 0.75].map(value => (
+                <button
+                  key={value}
+                  aria-pressed={speed === value}
+                  onClick={() => changeSpeed(value)}
+                >
+                  {value === 1 ? 'Normalne' : 'Wolniejsze'}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="panel">
+            <h2>Profil</h2>
+            <button onClick={() => setPanel('onboarding')}>
+              Edytuj odpowiedzi
+            </button>
+          </div>
+        </section>
+      );
+    if (panel === 'cards')
+      return (
+        <section className="page">
+          <button className="back-button" onClick={() => setPanel(null)}>
+            ← Wróć
+          </button>
+          <h1>Układ pulpitu</h1>
+          <p>Wybierz widoczne karty i ich kolejność.</p>
+          {profile.order.map((id, i) => (
+            <div className="panel arrange-row" key={id}>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={!profile.hidden.includes(id)}
+                  onChange={() =>
+                    update(p => ({
+                      ...p,
+                      hidden: p.hidden.includes(id)
+                        ? p.hidden.filter(x => x !== id)
+                        : [...p.hidden, id],
+                    }))
+                  }
+                />{' '}
+                {cardNames[id]}
+              </label>
+              <div>
+                <button
+                  disabled={i === 0}
+                  aria-label={'Przenieś wyżej: ' + cardNames[id]}
+                  onClick={() => moveCard(i, -1)}
+                >
+                  ↑
+                </button>
+                <button
+                  disabled={i === cards.length - 1}
+                  aria-label={'Przenieś niżej: ' + cardNames[id]}
+                  onClick={() => moveCard(i, 1)}
+                >
+                  ↓
+                </button>
+              </div>
+            </div>
+          ))}
+          <button className="primary" onClick={() => setPanel(null)}>
+            Gotowe
+          </button>
+        </section>
+      );
+    if (activity === 'first')
+      return (
+        <>
+          <button className="back-button activity-back" onClick={closeActivity}>
+            ← Wróć do lekcji
+          </button>
+          <FirstSession speed={speed} onComplete={() => finish('first')} />
+        </>
+      );
+    if (activity === 'practice')
+      return <ReadingPractice onClose={closeActivity} />;
+    if (activity === 'quiz')
+      return (
+        <PictureQuiz
+          speed={speed}
+          onClose={closeActivity}
+          onComplete={() => finish('quiz')}
+        />
+      );
+    if (activity === 'search')
+      return (
+        <SearchGame
+          speed={speed}
+          onClose={closeActivity}
+          onEvidence={evidence}
+          onComplete={id => finish('search:' + id)}
+        />
+      );
+    if (activity)
+      return (
+        <SkillLesson
+          key={activity}
+          skill={activity}
+          speed={speed}
+          onEvidence={evidence}
+          onClose={closeActivity}
+          onComplete={group => finish(activity + ':' + group)}
+        />
+      );
+    if (section === 'cabinet')
+      return (
+        <section className="page cabinet">
+          <div className="page-heading">
+            <span className="eyebrow">MÓWKA / TWÓJ KABINET</span>
+            <h1>Pulpit</h1>
+          </div>
+          <p className="lead">Twój rosyjski krok po kroku.</p>
+          <div className="cabinet-grid">
+            {profile.order
+              .filter(id => !profile.hidden.includes(id))
+              .map(id => (
+                <article
+                  className={
+                    'panel cabinet-card ' + (id === 'next' ? 'featured' : '')
+                  }
+                  key={id}
+                >
+                  <span className="eyebrow">{cardNames[id]}</span>
+                  {id === 'next' && (
+                    <>
+                      <h2>
+                        {next === 'first' ? 'Pierwsze słowa' : 'Czytanie'}
+                      </h2>
+                      <p>
+                        {next === 'first'
+                          ? 'Poznaj pierwsze słowa zapisane cyrylicą.'
+                          : 'Przeczytaj kilka krótkich słów.'}
+                      </p>
+                      <button className="primary" onClick={() => start(next)}>
+                        Zacznij →
+                      </button>
+                    </>
+                  )}
+                  {id === 'progress' && (
+                    <>
+                      <h2>{collected.length} / 100 słów</h2>
+                      <p>Rozpoznane ze słuchu i w czytaniu.</p>
+                      <div className="progress-track">
+                        <div style={{ width: collected.length + '%' }} />
+                      </div>
+                      <p>{mastered} utrwalonych w powtórce</p>
+                    </>
+                  )}
+                  {id === 'achievements' && (
+                    <>
+                      <h2>
+                        {achievements.filter(a => a.earned).length} /{' '}
+                        {achievements.length}
+                      </h2>
+                      <ul className="achievement-list">
+                        {achievements.map(a => (
+                          <li key={a.name}>
+                            {a.earned ? '✓' : '○'} {a.name}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                  {id === 'collection' && (
+                    <>
+                      <h2>{collected.length} rycin</h2>
+                      <p>Twoje poznane ilustracje.</p>
+                      <button onClick={openCollection}>
+                        Otwórz kolekcję →
+                      </button>
+                    </>
+                  )}
+                </article>
+              ))}
+          </div>
+          <button className="back-button" onClick={() => setPanel('cards')}>
+            Dostosuj pulpit
+          </button>
+        </section>
+      );
+    if (section === 'lessons')
+      return (
+        <section className="page">
+          <span className="eyebrow">MÓWKA / NAUKA</span>
+          <h1>Lekcje</h1>
+          <p className="lead">Wybierz sposób ćwiczenia.</p>
+          <div className="tile-grid">
+            {(
+              [
+                ['first', 'Pierwsze słowa', 'Krótka sesja na początek.'],
+                ['reading', 'Czytanie', 'Rozpoznawaj słowa zapisane cyrylicą.'],
+                [
+                  'audio',
+                  'Słuchanie',
+                  'Łącz rosyjskie brzmienie ze znaczeniem.',
+                ],
+                [
+                  'speaking',
+                  'Mówienie',
+                  'Posłuchaj i powtórz we własnym tempie.',
+                ],
+                [
+                  'practice',
+                  'Trening czytania',
+                  'Dopasuj poziom i ćwicz litery w słowach.',
+                ],
+              ] as const
+            ).map(([id, title, description]) => (
+              <button
+                className="panel activity-tile"
+                key={id}
+                onClick={() => start(id)}
+              >
+                <h2>{title}</h2>
+                <p>{description}</p>
+                <span>Otwórz →</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      );
+    if (section === 'games')
+      return (
+        <section className="page">
+          <span className="eyebrow">MÓWKA / ZABAWA</span>
+          <h1>Gry</h1>
+          <div className="tile-grid">
+            <button
+              className="panel activity-tile"
+              onClick={() => start('search')}
+            >
+              <img src="/assets/engravings-v2/word-01.webp" alt="" />
+              <h2>Znajdź na obrazku</h2>
+              <p>Odkrywaj przedmioty i znajdź słowa w krótkiej rundzie.</p>
+              <span>Zagraj →</span>
+            </button>
+            <button
+              className="panel activity-tile"
+              onClick={() => start('quiz')}
+            >
+              <img src="/assets/engravings-v2/word-07.webp" alt="" />
+              <h2>Zgadnij słowo</h2>
+              <p>Dobierz rosyjskie słowo do ilustracji.</p>
+              <span>Zagraj →</span>
+            </button>
+          </div>
+        </section>
+      );
+    return (
+      <Library
+        key={libraryCollection ? 'collection' : 'words'}
+        speed={speed}
+        profile={profile}
+        initial={libraryCollection ? 'Kolekcja' : 'Słowa'}
+      />
+    );
   }
-  const word = selectedTileIds
-    .map(id => tiles.find(tile => tile.id === id)!.letter)
-    .join('');
-  const buildIsComplete = selectedTileIds.length === tiles.length;
 
   return (
-    <div
-      className={
-        section === 'search' ? 'site-shell search-shell' : 'site-shell'
-      }
-    >
-      {section !== 'search' && (
-        <header className="topbar">
-          <a
-            className="brand"
-            href="/"
-            onClick={e => {
-              e.preventDefault();
-              navigate('today');
+    <div className="site-shell">
+      <header className="topbar">
+        <button
+          className="brand"
+          onClick={() => {
+            if (!profile.goal) setPanel('onboarding');
+            else navigate('cabinet');
+          }}
+          aria-label="Mówka — pulpit"
+        >
+          Mówka<span aria-hidden="true">.</span>
+        </button>
+        {panel !== 'onboarding' && (
+          <button
+            className="settings-button"
+            onClick={() => {
+              setActivity(null);
+              setPanel('settings');
             }}
-            aria-label="Mówka — początek"
+            aria-label="Ustawienia"
           >
-            ✳ mówka
-          </a>
-          <span className="top-note">
-            PL <span aria-hidden="true">↗</span> RU
-          </span>
-        </header>
-      )}
-      <main className="layout">
-        {section === 'practice' && (
-          <ReadingPractice onClose={() => navigate('today')} />
+            Ustawienia <span aria-hidden="true">⚙</span>
+          </button>
         )}
-        {section === 'search' && (
-          <SearchGame
-            speed={speed === 'slow' ? 0.75 : 1}
-            onClose={() => navigate('today')}
-          />
-        )}
-        {section === 'alphabet' && (
-          <Alphabet speed={speed === 'slow' ? 0.75 : 1} />
-        )}
-        {section === 'catalog' && (
-          <Catalog speed={speed === 'slow' ? 0.75 : 1} />
-        )}
-        {section === 'progress' && (
-          <section className="lesson">
-            <span className="eyebrow">MÓWKA / POSTĘP</span>
-            <h1>
-              Twój <em>postęp.</em>
-            </h1>
-            <p className="lead">Zakończone sesje na tym urządzeniu</p>
-            <div className="reading-card">
-              <strong>{readHistory().sessions.length}</strong>
-              <span>SESJE</span>
-            </div>
-            <button className="primary" onClick={() => navigate('practice')}>
-              Ćwicz czytanie →
-            </button>
-          </section>
-        )}
-        {section === 'settings' && (
-          <section className="lesson">
-            <span className="eyebrow">MÓWKA / OPCJE</span>
-            <h1>Ustawienia.</h1>
-            <fieldset className="pilot-question">
-              <legend>Tempo nagrań</legend>
-              <div className="choices">
-                {[
-                  ['normal', 'Zwykłe'],
-                  ['slow', 'Wolniejsze'],
-                ].map(([value, label]) => (
-                  <button
-                    key={value}
-                    className={speed === value ? 'choice selected' : 'choice'}
-                    aria-pressed={speed === value}
-                    onClick={() => changeSpeed(value)}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-          </section>
-        )}
-        {section === 'today' && (
-          <section className="lesson" aria-live="polite">
-            {step === 8 && (
-              <div className="reading-card pilot-result">
-                <span>WYNIK PILOTAŻU · ZRÓB ZRZUT EKRANU</span>
-                <strong>
-                  Przed {before}/2 · Po {after}/3
-                </strong>
-                <p>
-                  Czas: {Math.floor(seconds / 60)} min {seconds % 60} s
-                </p>
-                <p>Po lekcji uwzględniono nowe słowo ТОК.</p>
-              </div>
-            )}
-            {step === 9 && (
-              <PilotCheck
-                onDone={score => {
-                  setBefore(score);
-                  advance(1);
-                }}
-              />
-            )}
-            {step === 10 && (
-              <PilotCheck
-                after
-                onDone={score => {
-                  setAfter(score);
-                  advance(8);
-                }}
-              />
-            )}
-            {step < 8 && (
-              <div className="progress">
-                <span>PIERWSZA SESJA · OKOŁO 5 MIN</span>
-                <span>{step + 1} / 8</span>
-                <div className="progress-track">
-                  <div style={{ width: `${(step + 1) * 12.5}%` }} />
-                </div>
-              </div>
-            )}
-            {step === 0 && (
-              <>
-                <span className="eyebrow">LEKCJA 01 / PIERWSZE SŁOWA</span>
-                <h1>
-                  Rosyjski zaczyna się <em>od znajomego.</em>
-                </h1>
-                <p className="lead">
-                  Za kilka minut przeczytasz trzy słowa i krótkie zdanie
-                  cyrylicą. Bez testu z alfabetu. Bez pośpiechu.
-                </p>
-                <div className="illustration-card intro-card">
-                  <span className="corner-label">№ 01 / 03</span>
-                  <img
-                    src="/assets/catalog/word-02.webp"
-                    alt="Ilustracja słowa mama"
-                  />
-                  <span className="card-bottom">
-                    Znasz więcej, niż myślisz <span aria-hidden="true">✳</span>
-                  </span>
-                </div>
-                <button className="primary" onClick={() => advance(9)}>
-                  Zaczynamy <span aria-hidden="true">→</span>
-                </button>
-                <p className="fine">
-                  Bez konta. Postęp zostaje w tej przeglądarce.
-                </p>
-              </>
-            )}
-            {step === 1 && (
-              <>
-                <span className="eyebrow">SŁOWO 01 / 02</span>
-                <h1>
-                  To słowo już <em>znasz.</em>
-                </h1>
-                <div className="illustration-card word-card">
-                  <span className="corner-label">SŁOWO / 01</span>
-                  <img
-                    src="/assets/catalog/word-02.webp"
-                    alt="Ilustracja słowa mama"
-                  />
-                  <div className="word-caption">
-                    <strong lang="ru">{mama.russian}</strong>
-                    <span>{mama.polishMeaning} · brzmi podobnie po polsku</span>
-                  </div>
-                </div>
-                <WordLetters
-                  word={mama.russian}
-                  audio="/assets/audio/catalog/word-02.mp3"
-                  speed={speed === 'slow' ? 0.75 : 1}
-                />
-                <button className="primary" onClick={() => advance(2)}>
-                  Czytam dalej <span aria-hidden="true">↗</span>
-                </button>
-              </>
-            )}
-            {step === 2 && (
-              <>
-                <span className="eyebrow">SPRAWDŹ ZNACZENIE</span>
-                <h1>
-                  Co oznacza <em lang="ru">{mama.russian}?</em>
-                </h1>
-                <div className="choices">
-                  {choices.map(choice => (
-                    <button
-                      key={choice}
-                      className={
-                        answer === choice ? 'choice selected' : 'choice'
-                      }
-                      onClick={() => setAnswer(choice)}
-                      aria-pressed={answer === choice}
-                    >
-                      {choice}
-                      <span aria-hidden="true">↗</span>
-                    </button>
-                  ))}
-                </div>
-                {answer && (
-                  <p className="feedback" role="status">
-                    {answer === correctMeaning
-                      ? 'Tak. To pierwsze rozpoznane słowo.'
-                      : 'Spójrz jeszcze raz: to słowo brzmi prawie jak po polsku.'}
-                  </p>
-                )}
-                <button
-                  className="primary"
-                  disabled={answer !== correctMeaning}
-                  onClick={() => advance(3)}
-                >
-                  Następne słowo <span aria-hidden="true">↗</span>
-                </button>
-              </>
-            )}
-            {step === 3 && (
-              <>
-                <span className="eyebrow">SŁOWO 02 / 03</span>
-                <h1>
-                  Nowy zapis, <em>znane słowo.</em>
-                </h1>
-                <div className="illustration-card word-card cat-card">
-                  <span className="corner-label">SŁOWO / 02</span>
-                  <img
-                    src="/assets/catalog/word-01.webp"
-                    alt="Ilustracja słowa kot"
-                  />
-                  <div className="word-caption">
-                    <strong lang="ru">{kot.russian}</strong>
-                    <span>{kot.polishMeaning} · te same trzy dźwięki</span>
-                  </div>
-                </div>
-                <WordLetters
-                  word={kot.russian}
-                  audio="/assets/audio/catalog/word-01.mp3"
-                  speed={speed === 'slow' ? 0.75 : 1}
-                />
-                <button className="primary" onClick={() => advance(4)}>
-                  Ułóż słowo <span aria-hidden="true">↗</span>
-                </button>
-              </>
-            )}
-            {step === 4 && (
-              <>
-                <span className="eyebrow">UŁÓŻ SŁOWO</span>
-                <h1>
-                  Jak napiszesz <em>{kot.polishMeaning}?</em>
-                </h1>
-                <p className="lead">
-                  Dotknij liter w kolejności. Jeśli potrzebujesz, możesz zacząć
-                  od nowa.
-                </p>
-                <div
-                  className="answer-box"
-                  aria-label={`Ułożone litery: ${word || 'brak'}`}
-                >
-                  {word || <span>Twoje słowo</span>}
-                </div>
-                <div className="tiles">
-                  {tiles.map(tile => (
-                    <button
-                      key={tile.id}
-                      disabled={selectedTileIds.includes(tile.id)}
-                      onClick={() =>
-                        setSelectedTileIds([...selectedTileIds, tile.id])
-                      }
-                      aria-label={`Dodaj literę ${tile.letter}`}
-                    >
-                      {tile.letter}
-                    </button>
-                  ))}
-                </div>
-                <div className="text-actions">
-                  <button onClick={() => setSelectedTileIds([])}>
-                    Zacznij od nowa
-                  </button>
-                  <button onClick={() => setHint(!hint)}>
-                    {hint ? 'Ukryj podpowiedź' : 'Pokaż podpowiedź'}
-                  </button>
-                </div>
-                {buildIsComplete && word !== targetWord && (
-                  <p className="feedback" role="status">
-                    Jeszcze nie. Spróbuj ułożyć litery od nowa.
-                  </p>
-                )}
-                {hint && (
-                  <p className="hint">Zacznij od К, potem dodaj О i Т.</p>
-                )}
-                <button
-                  className="primary"
-                  disabled={word !== targetWord}
-                  onClick={() => advance(5)}
-                >
-                  Gotowe <span aria-hidden="true">↗</span>
-                </button>
-              </>
-            )}
-            {step === 5 && (
-              <>
-                <span className="eyebrow">SŁOWO 03 / 03</span>
-                <h1>
-                  Te litery już <em>znasz.</em>
-                </h1>
-                <p className="lead">
-                  Z liter Т, О i М powstaje kolejne słowo. Spróbuj odczytać je
-                  bez obrazka.
-                </p>
-                <div className="reading-card">
-                  <span>NOWE SŁOWO</span>
-                  <strong lang="ru">{tom.russian}</strong>
-                </div>
-                <p className="lead">Co oznacza to słowo po polsku?</p>
-                <div className="choices">
-                  {tomExercise.payload.choices!.map(choice => (
-                    <button
-                      key={choice}
-                      className={
-                        answer === choice ? 'choice selected' : 'choice'
-                      }
-                      onClick={() => setAnswer(choice)}
-                      aria-pressed={answer === choice}
-                    >
-                      {choice}
-                      <span aria-hidden="true">↗</span>
-                    </button>
-                  ))}
-                </div>
-                {answer && (
-                  <p className="feedback" role="status">
-                    {answer === tomExercise.payload.correct
-                      ? 'Tak, to tom.'
-                      : 'Spójrz jeszcze raz. Możesz zmienić odpowiedź.'}
-                  </p>
-                )}
-                <button
-                  className="primary"
-                  disabled={answer !== tomExercise.payload.correct}
-                  onClick={() => advance(6)}
-                >
-                  Przeczytaj zdanie <span aria-hidden="true">↗</span>
-                </button>
-              </>
-            )}
-            {step === 6 && (
-              <>
-                <span className="eyebrow">PIERWSZE ZDANIE</span>
-                <h1>
-                  Spróbuj przeczytać <em>całość.</em>
-                </h1>
-                <div className="reading-card">
-                  <span>KRÓTKIE ZDANIE</span>
-                  <strong lang="ru">{phrase.russian}</strong>
-                </div>
-                <p className="lead">
-                  Znasz już drugie słowo. Jak rozumiesz całe zdanie?
-                </p>
-                <div className="choices">
-                  {phraseExercise.payload.choices!.map(choice => (
-                    <button
-                      key={choice}
-                      className={
-                        answer === choice ? 'choice selected' : 'choice'
-                      }
-                      onClick={() => setAnswer(choice)}
-                      aria-pressed={answer === choice}
-                    >
-                      {choice}
-                      <span aria-hidden="true">↗</span>
-                    </button>
-                  ))}
-                </div>
-                {answer && (
-                  <p className="feedback" role="status">
-                    {answer === phraseExercise.payload.correct
-                      ? 'Tak, to mama.'
-                      : 'Spójrz jeszcze raz. Możesz zmienić odpowiedź.'}
-                  </p>
-                )}
-                <button
-                  className="primary"
-                  disabled={answer !== phraseExercise.payload.correct}
-                  onClick={() => advance(7)}
-                >
-                  Sprawdź, co pamiętasz <span aria-hidden="true">↗</span>
-                </button>
-              </>
-            )}
-            {step === 7 && (
-              <>
-                <span className="eyebrow">BEZ PODPOWIEDZI</span>
-                <h1>
-                  Teraz czytasz <em>samodzielnie.</em>
-                </h1>
-                <p className="lead">
-                  Bez obrazków: wybierz znaczenie obu słów.
-                </p>
-                <div className="recall">
-                  <strong lang="ru">{mama.russian}</strong>
-                  <div
-                    className="recall-choices"
-                    role="group"
-                    aria-label="Znaczenie słowa МАМА"
-                  >
-                    {['kot', 'mama', 'tom'].map(choice => (
-                      <button
-                        key={choice}
-                        className={recallMama === choice ? 'selected' : ''}
-                        aria-pressed={recallMama === choice}
-                        onClick={() => setRecallMama(choice)}
-                      >
-                        {choice}
-                      </button>
-                    ))}
-                  </div>
-                  <strong lang="ru">{kot.russian}</strong>
-                  <div
-                    className="recall-choices"
-                    role="group"
-                    aria-label="Znaczenie słowa КОТ"
-                  >
-                    {['tom', 'dom', 'kot'].map(choice => (
-                      <button
-                        key={choice}
-                        className={recallKot === choice ? 'selected' : ''}
-                        aria-pressed={recallKot === choice}
-                        onClick={() => setRecallKot(choice)}
-                      >
-                        {choice}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                {recallMama &&
-                  recallKot &&
-                  (recallMama !== 'mama' || recallKot !== 'kot') && (
-                    <p className="feedback" role="status">
-                      Możesz jeszcze raz przyjrzeć się słowom i zmienić
-                      odpowiedzi.
-                    </p>
-                  )}
-                <button
-                  className="primary"
-                  disabled={recallMama !== 'mama' || recallKot !== 'kot'}
-                  onClick={() => advance(10)}
-                >
-                  Zobacz, co umiesz <span aria-hidden="true">↗</span>
-                </button>
-              </>
-            )}
-            {step === 8 && (
-              <>
-                <div className="success-mark" aria-hidden="true">
-                  ✓
-                </div>
-                <span className="eyebrow">PIERWSZY KROK ZA TOBĄ</span>
-                <h1>
-                  Trzy słowa. <em>Jedno zdanie.</em>
-                </h1>
-                <p className="lead">
-                  Samodzielnie rozpoznajesz <span lang="ru">МАМА</span> i{' '}
-                  <span lang="ru">КОТ</span>. Poznałeś też{' '}
-                  <span lang="ru">ТОМ</span> i zdanie{' '}
-                  <span lang="ru">Это мама</span>. Możesz wrócić, kiedy masz
-                  ochotę.
-                </p>
-                <button className="primary" onClick={restart}>
-                  Przejdź jeszcze raz <span aria-hidden="true">↗</span>
-                </button>
-              </>
-            )}
-          </section>
-        )}
-      </main>
-      {section !== 'search' && (
+      </header>
+      <main className="layout">{renderContent()}</main>
+      {!activity && !panel && (
         <Navigation section={section} onChange={navigate} />
       )}
     </div>

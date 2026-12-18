@@ -44,3 +44,20 @@ webPrototype:
       - search_does_not_measure_independent_reading
       - no_speech_recognition
       - artwork_and_language_review_pending
+  editorialWeb:
+    fixture: web/src/catalog.json
+    tests:
+      - web/src/AppShell.test.tsx
+      - web/src/SkillLesson.test.tsx
+      - web/src/Library.test.tsx
+      - web/src/learningProfile.test.ts
+      - web/src/SearchGame.test.tsx
+    covers:
+      - ONB-001: local_account_free_profile
+      - CYR-005: word_based_reading_and_first_session
+      - PP-006: accumulated_progress_without_streaks
+      - NFR-003: accessible_navigation_and_controls
+    limitations:
+      - web_prototype_only
+      - synthetic_audio_and_syllables_need_language_review
+      - no_speech_evaluation

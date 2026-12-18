@@ -1,0 +1,506 @@
+:root {
+  --paper: #dce8e7;
+  --surface: #e8f0ed;
+  --ink: #101515;
+  --muted: #435452;
+  --accent: #994329;
+  --line: #182121;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+.site-shell {
+  width: min(100%, 960px);
+  max-width: none;
+  background: var(--paper);
+  border: 0;
+  padding-bottom: calc(105px + env(safe-area-inset-bottom, 0px));
+}
+.topbar {
+  min-height: 76px;
+  padding: 18px clamp(18px, 4vw, 42px);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  background: none;
+  border: 0;
+  padding: 0;
+  font:
+    800 32px/1 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.075em;
+}
+.brand span {
+  color: var(--accent);
+}
+.settings-button,
+.back-button,
+.card-controls button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-weight: 700;
+}
+.settings-button span {
+  font-size: 19px;
+  margin-left: 4px;
+}
+.layout > .page,
+.layout > .lesson,
+.layout > .search-game {
+  padding: clamp(20px, 4vw, 42px);
+}
+.layout > .activity-back {
+  margin: 20px clamp(18px, 4vw, 42px) 0;
+}
+.site-shell h1,
+.site-shell h2,
+.site-shell h3,
+.site-shell .word-caption strong,
+.site-shell .reading-card strong,
+.site-shell .recall > strong,
+.site-shell .answer-box,
+.site-shell .dictionary-caption strong,
+.site-shell .tiles button,
+.site-shell .letter-row .word-audio button,
+.site-shell .alphabet-tile .word-audio button,
+.site-shell .pilot-question legend {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  font-weight: 800;
+}
+.site-shell h1,
+.site-shell .lesson h1 {
+  font-size: clamp(34px, 6vw, 58px);
+  line-height: 1.05;
+  letter-spacing: -0.065em;
+  margin: 10px 0 16px;
+}
+.site-shell h1 em {
+  font-style: normal;
+}
+.site-shell h2 {
+  font-size: clamp(23px, 3.8vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  margin: 0 0 8px;
+}
+.site-shell h3 {
+  letter-spacing: -0.025em;
+}
+.site-shell p {
+  line-height: 1.5;
+}
+.site-shell .eyebrow {
+  display: block;
+  color: var(--muted);
+  font:
+    700 12px/1.4 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  letter-spacing: 0.07em;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.site-shell .lead {
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+.site-shell .panel,
+.engraving-card {
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  padding: clamp(16px, 3vw, 26px);
+  min-width: 0;
+}
+.site-shell .panel p {
+  color: var(--muted);
+  margin: 6px 0 14px;
+}
+.site-shell .primary {
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 11px 20px;
+  min-height: 46px;
+  font-weight: 750;
+}
+.site-shell .primary:not(:disabled):hover {
+  background: #78321f;
+}
+.site-shell button:focus-visible,
+.site-shell input:focus-visible,
+.site-shell select:focus-visible,
+.site-shell summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.site-shell button:disabled {
+  opacity: 0.48;
+}
+.bottom-nav {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 590px;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  box-shadow: 0 3px 12px #10151518;
+}
+.bottom-nav button[aria-current='page'] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.cabinet-grid,
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+.cabinet-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.cabinet-card.featured {
+  border-width: 2px;
+}
+.cabinet-card .primary,
+.cabinet-card > button {
+  margin-top: auto;
+}
+.cabinet-card > button:not(.primary),
+.panel > button:not(.primary):not(.choice),
+.card-controls button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  min-height: 44px;
+  padding: 9px 15px;
+  font-weight: 700;
+}
+.achievement-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0;
+  line-height: 1.8;
+}
+.arrange-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 0;
+}
+.arrange-row button {
+  min-width: 42px;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 50%;
+}
+.onboarding fieldset {
+  margin: 14px 0;
+}
+.onboarding legend {
+  font-weight: 800;
+  padding: 0 6px;
+}
+.choice-list {
+  display: grid;
+  gap: 8px;
+}
+.radio-choice,
+.site-shell .choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 14px;
+  min-height: 46px;
+  padding: 10px 14px;
+  text-align: left;
+}
+.radio-choice:has(input:checked),
+.site-shell .choice.selected {
+  background: #cadbd7;
+}
+.radio-choice input {
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+}
+.activity-tile {
+  text-align: left;
+  color: var(--ink);
+}
+.activity-tile:hover,
+.tab-strip button:hover {
+  background: #d1e0dc;
+}
+.activity-tile span {
+  font-weight: 750;
+  color: var(--accent);
+}
+.activity-tile img {
+  width: 100%;
+  height: 140px;
+  object-fit: contain;
+}
+.tab-strip {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.tab-strip button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  padding: 9px 15px;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 700;
+}
+.tab-strip button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.engraving-card {
+  padding: 0;
+  overflow: hidden;
+}
+.engraving-art {
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  min-height: 190px;
+}
+.engraving-art img {
+  display: block;
+  width: min(100%, 490px);
+  height: clamp(190px, 36vw, 350px);
+  object-fit: contain;
+}
+.engraving-caption,
+.phrase {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.engraving-caption {
+  border-top: 1px solid var(--line);
+  padding: 18px 22px;
+}
+.engraving-caption p,
+.phrase p {
+  margin: 0;
+  color: var(--muted);
+}
+.library-syllables {
+  padding: 0 22px 16px;
+}
+.card-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.thumbnail-strip {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 4px 3px 10px;
+  scroll-snap-type: x proximity;
+}
+.thumbnail-strip button {
+  flex: 0 0 76px;
+  height: 64px;
+  padding: 3px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  scroll-snap-align: start;
+}
+.thumbnail-strip button[aria-pressed='true'] {
+  border: 2px solid var(--accent);
+}
+.thumbnail-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.phrase-list {
+  display: grid;
+  gap: 10px;
+}
+.library-page .alphabet-page {
+  padding: 16px 0;
+}
+.skill-art {
+  display: block;
+  width: min(100%, 300px);
+  height: 190px;
+  object-fit: contain;
+}
+.group-select {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+.group-select select {
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font: inherit;
+}
+.skill-lesson .back-button,
+.page > .back-button {
+  margin-bottom: 18px;
+}
+.site-shell .illustration-card img,
+.site-shell .alphabet-image,
+.site-shell .alphabet-tile img {
+  image-rendering: auto;
+}
+.site-shell .progress-track div {
+  background: var(--accent);
+}
+.search-goal {
+  font-weight: 700;
+}
+.search-scene {
+  background: var(--surface);
+  color: var(--ink);
+}
+.search-game .search-object {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition:
+    left 0.65s ease,
+    top 0.65s ease;
+}
+.search-game .search-object:hover,
+.search-game .search-object:focus-visible,
+.search-game .search-object.found {
+  border: 1px solid var(--accent);
+  background: #9943290d;
+}
+.search-object span {
+  background: var(--accent);
+  border-radius: 8px;
+}
+.search-game .search-prompt,
+.search-game .search-latest,
+.search-game .search-event {
+  background: var(--surface);
+  color: var(--ink);
+}
+.search-game .search-tabs button[aria-pressed='true'] {
+  background: var(--ink) !important;
+  color: var(--surface) !important;
+}
+.site-shell .word-audio button {
+  border-color: var(--line);
+  color: var(--ink);
+}
+@media (max-width: 600px) {
+  .cabinet-grid,
+  .tile-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .topbar {
+    min-height: 64px;
+    padding: 12px 16px;
+  }
+  .brand {
+    font-size: 28px;
+  }
+  .layout > .page,
+  .layout > .lesson,
+  .layout > .search-game {
+    padding: 20px 16px;
+  }
+  .site-shell .illustration-card img {
+    height: 210px;
+  }
+  .settings-button {
+    font-size: 14px;
+  }
+  .search-viewport {
+    overflow-x: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+.library-page > .tab-strip {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 3px 2px 6px;
+}
+.library-page > .tab-strip button {
+  flex: 0 0 auto;
+  padding-inline: 12px;
+}
+.site-shell .search-prompt .word-audio button,
+.site-shell .search-word-actions .word-audio button {
+  background: var(--accent);
+  color: #fff;
+}
+.scene-pan-hint {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0;
+}
+.search-found h2 {
+  font-size: 20px;
+}
+.search-scene {
+  overflow: hidden;
+  background: #fff;
+}
+.search-scene .scene-art {
+  position: absolute;
+  inset: 0;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+.search-game .search-object {
+  transition: none;
+  border-radius: 12%;
+}
+.search-game .search-object:hover,
+.search-game .search-object:focus-visible,
+.search-game .search-object.found {
+  border: 2px solid var(--accent);
+  background: #99432918;
+}
+.search-object span {
+  font-size: clamp(10px, 2vw, 15px);
+  pointer-events: none;
+}

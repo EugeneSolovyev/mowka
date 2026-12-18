@@ -15,11 +15,13 @@ def main():
     with tempfile.TemporaryDirectory() as directory:
         audio = Path(directory) / "word.aiff"
         for word in words:
+            target = OUTPUT / f'{word["id"]}.mp3'
+            if target.exists() and target.stat().st_size >= 1000:
+                continue
             subprocess.run(
-                ["say", "-v", "Milena", "-r", "150", "-o", str(audio), word["ru"].lower()],
+                ["say", "-v", "Milena", "-r", "150", "-o", str(audio), word.get("stress", word["ru"]).lower()],
                 check=True,
             )
-            target = OUTPUT / f'{word["id"]}.mp3'
             subprocess.run(
                 ["ffmpeg", "-v", "error", "-y", "-i", str(audio), "-af",
                  "adelay=120,apad=pad_dur=0.2", "-codec:a", "libmp3lame", "-b:a", "64k", str(target)],

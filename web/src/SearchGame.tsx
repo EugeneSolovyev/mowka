@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+/* eslint-disable jsx-a11y/no-noninteractive-tabindex -- The scrollable scene supports keyboard panning. */
+import { useEffect, useRef, useState } from 'react';
 import { sceneAudio, sceneWord, searchScenes, syllables } from './searchScenes';
 import WordAudio, { playWord } from './WordAudio';
+import type { Skill } from './learningProfile';
 
 function SyllableHelp({ id, speed }: { id: string; speed: number }) {
   const [open, setOpen] = useState(false);
@@ -42,16 +44,14 @@ function SceneImage({
   sceneIndex,
   found,
   onFind,
-  eventVisible,
 }: {
   sceneIndex: number;
   found: string[];
   onFind: (id: string) => void;
-  eventVisible: boolean;
 }) {
   const viewport = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
-  const scaleRef = useRef(1);
+  const scaleRef = useRef(scale);
   const pinch = useRef<{ distance: number; scale: number } | null>(null);
   useEffect(() => {
     const element = viewport.current;
@@ -115,26 +115,27 @@ function SceneImage({
       >
         {scale > 1 ? 'Zmniejsz obraz' : 'Powiększ obraz'}
       </button>
-      <div className="search-viewport" ref={viewport}>
+      {scale > 1 && (
+        <p className="scene-pan-hint">
+          Przesuwaj obraz w bok, aby zobaczyć całą scenę.
+        </p>
+      )}
+      <div
+        className="search-viewport"
+        ref={viewport}
+        tabIndex={0}
+        role="region"
+        aria-label="Scena do wyszukiwania"
+      >
         <div className="search-scene" style={{ width: scale * 100 + '%' }}>
-          <img src={scene.image} alt="" draggable={false} />
-          {eventVisible && (
-            <span
-              className="search-scene-actor"
-              aria-hidden="true"
-              style={
-                {
-                  '--from-x': scene.round.path[0] + '%',
-                  '--from-y': scene.round.path[1] + '%',
-                  '--to-x': scene.round.path[2] + '%',
-                  '--to-y': scene.round.path[3] + '%',
-                } as CSSProperties
-              }
-            >
-              {scene.round.actor}
-            </span>
-          )}
-          {scene.objects.map(({ wordId, box }) => {
+          <img
+            className="scene-art"
+            src={scene.image}
+            alt=""
+            draggable={false}
+          />
+          {scene.objects.map(object => {
+            const { wordId, box } = object;
             const item = sceneWord(wordId);
             const [x, y, width, height] = box;
             const done = found.includes(wordId);
@@ -146,6 +147,20 @@ function SceneImage({
                 style={{
                   left: x / 9 + '%',
                   top: y / 6 + '%',
+                  clipPath:
+                    'polygon' in object && object.polygon
+                      ? 'polygon(' +
+                        object.polygon
+                          .map(
+                            ([px, py]) =>
+                              ((px - x) / width) * 100 +
+                              '% ' +
+                              ((py - y) / height) * 100 +
+                              '%'
+                          )
+                          .join(', ') +
+                        ')'
+                      : undefined,
                   width: width / 9 + '%',
                   height: height / 6 + '%',
                 }}
@@ -165,9 +180,13 @@ function SceneImage({
 export default function SearchGame({
   speed = 1,
   onClose,
+  onEvidence,
+  onComplete,
 }: {
   speed?: number;
   onClose?: () => void;
+  onEvidence?: (id: string, skill: Skill) => void;
+  onComplete?: (scene: string) => void;
 }) {
   const [sceneIndex, setSceneIndex] = useState(0);
   const [mode, setMode] = useState<'round' | 'explore'>('round');
@@ -176,6 +195,7 @@ export default function SearchGame({
   const [latest, setLatest] = useState<string | null>(null);
   const [feedback, setFeedback] = useState('');
   const [hint, setHint] = useState(false);
+  const [assisted, setAssisted] = useState(false);
   const playback = useRef<HTMLAudioElement | null>(null);
   useEffect(() => () => playback.current?.pause(), []);
   const scene = searchScenes[sceneIndex];
@@ -204,6 +224,7 @@ export default function SearchGame({
     setLatest(null);
     setFeedback('');
     setHint(false);
+    setAssisted(false);
   }
 
   function pronounce(id: string) {
@@ -221,6 +242,7 @@ export default function SearchGame({
 
   function findObject(id: string) {
     if (mode === 'round' && !complete && id !== task.id) {
+      setAssisted(true);
       setFeedback('Poszukaj jeszcze raz lub skorzystaj z podpowiedzi.');
       return;
     }
@@ -229,7 +251,13 @@ export default function SearchGame({
     setFeedback('');
     setHint(false);
     pronounce(id);
-    if (mode === 'round' && !complete) setTaskIndex(previous => previous + 1);
+    if (mode === 'round' && !complete) {
+      if (!assisted && !hint)
+        onEvidence?.(id, task.audio ? 'audio' : 'reading');
+      setAssisted(false);
+      if (taskIndex === tasks.length - 1) onComplete?.(scene.id);
+      setTaskIndex(previous => previous + 1);
+    }
   }
 
   const learned = new Set(tasks.slice(0, taskIndex).map(item => item.id)).size;
@@ -248,6 +276,7 @@ export default function SearchGame({
           </span>
         )}
       </header>
+      <p className="search-goal">{scene.round.goal}</p>
       <div className="search-controls">
         <div className="search-tabs" aria-label="Wybierz scenę">
           {searchScenes.map((item, index) => (
@@ -311,7 +340,10 @@ export default function SearchGame({
             )}
             <button
               type="button"
-              onClick={() => setHint(value => !value)}
+              onClick={() => {
+                setHint(value => !value);
+                setAssisted(true);
+              }}
               aria-expanded={hint}
             >
               Podpowiedź
@@ -329,7 +361,6 @@ export default function SearchGame({
         sceneIndex={sceneIndex}
         found={found}
         onFind={findObject}
-        eventVisible={mode === 'round' && complete}
       />
       <div className="search-latest" role="status" aria-live="polite">
         {feedback ||
@@ -363,8 +394,8 @@ export default function SearchGame({
         </div>
       )}
       {found.length > 0 && (
-        <details className="search-found">
-          <summary>Znalezione słowa · {found.length}</summary>
+        <section className="search-found" aria-label="Znalezione słowa">
+          <h2>Znalezione słowa · {found.length}</h2>
           <ol>
             {found.map(id => {
               const item = sceneWord(id);
@@ -376,7 +407,7 @@ export default function SearchGame({
               );
             })}
           </ol>
-        </details>
+        </section>
       )}
     </section>
   );

@@ -68,8 +68,37 @@ def validate_required_files() -> None:
             fail(f"missing required file: {relative}")
 
 
+
+def validate_web_catalog() -> None:
+    catalog = json.loads((ROOT / "web/src/catalog.json").read_text(encoding="utf-8"))
+    syllables = json.loads((ROOT / "web/src/catalogSyllables.json").read_text(encoding="utf-8"))
+    if len(catalog) != 100:
+        fail("web catalog must contain 100 words")
+    seen = set()
+    for word in catalog:
+        word_id = word.get("id", "")
+        if not re.fullmatch(r"word-\d{2,3}", word_id) or word_id in seen:
+            fail(f"invalid or duplicate web word ID: {word_id}")
+        seen.add(word_id)
+        if not re.fullmatch(r"[А-ЯЁ]+", word.get("ru", "")) or not word.get("pl"):
+            fail(f"invalid web word: {word_id}")
+        if "".join(syllables.get(word_id, [])) != word["ru"]:
+            fail(f"invalid syllable division: {word_id}")
+        for asset in (f"engravings-v2/{word_id}.webp", f"audio/catalog/{word_id}.mp3"):
+            path = ROOT / "web/public/assets" / asset
+            if not path.is_file() or path.stat().st_size < 1000:
+                fail(f"missing or empty web asset: {asset}")
+    if set(syllables) != seen:
+        fail("syllable IDs differ from web catalog")
+    for scene in ("home", "city"):
+        asset = ROOT / f"web/public/assets/scenes/scene-{scene}-v2.webp"
+        if not asset.is_file() or asset.stat().st_size < 1000:
+            fail(f"missing scene illustration: {asset}")
+
+
 def main() -> None:
     validate_required_files()
+    validate_web_catalog()
     for path in sorted((ROOT / "Content/fixtures").glob("*.json")):
         validate_content_pack(path)
     print("Repository structure and content fixtures are valid.")

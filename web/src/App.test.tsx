@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import App from './App';
+import App from './FirstSession';
 
 describe('first learning session', () => {
   beforeEach(() => {
@@ -12,40 +12,6 @@ describe('first learning session', () => {
   afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
-  });
-
-  it('browses and shuffles the illustrated dictionary', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    await user.click(
-      screen.getByRole('button', { name: /Słownik w obrazkach/ })
-    );
-    expect(screen.getByText('1 / 50')).toBeTruthy();
-    await user.click(screen.getByRole('button', { name: 'Następne słowo' }));
-    expect(screen.getByText('2 / 50')).toBeTruthy();
-    await user.click(screen.getByRole('button', { name: 'Wymieszaj słowa' }));
-    expect(screen.getByText('1 / 50')).toBeTruthy();
-    await user.click(screen.getByRole('button', { name: 'Dzisiaj' }));
-    expect(screen.getByRole('button', { name: /Zaczynamy/ })).toBeTruthy();
-  });
-
-  it('switches dictionary views and saves playback preferences', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    await user.click(
-      screen.getByRole('button', { name: /Słownik w obrazkach/ })
-    );
-    await user.click(screen.getByRole('button', { name: 'Cała lista' }));
-    expect(screen.getAllByRole('button', { name: /КОТ/ })).toHaveLength(1);
-    await user.click(screen.getByRole('button', { name: 'Zgadnij' }));
-    expect(
-      screen.getByText('Wybierz rosyjskie słowo pasujące do obrazka.')
-    ).toBeTruthy();
-    await user.click(screen.getByRole('button', { name: 'Opcje' }));
-    await user.click(screen.getByRole('button', { name: 'Wolniejsze' }));
-    expect(localStorage.getItem('mowka:audio-speed')).toBe('slow');
-    await user.click(screen.getByRole('button', { name: 'Postęp' }));
-    expect(screen.getByRole('heading', { name: /Twój postęp/ })).toBeTruthy();
   });
 
   it('lets a new learner recover from mistakes and complete both words', async () => {
@@ -69,7 +35,7 @@ describe('first learning session', () => {
       screen
         .getByRole('img', { name: 'Ilustracja słowa mama' })
         .getAttribute('src')
-    ).toBe('/assets/catalog/word-02.webp');
+    ).toBe('/assets/engravings-v2/word-02.webp');
     expect(
       screen.getByRole('button', { name: 'Posłuchaj wymowy' })
     ).toBeTruthy();
@@ -87,7 +53,7 @@ describe('first learning session', () => {
       screen
         .getByRole('img', { name: 'Ilustracja słowa kot' })
         .getAttribute('src')
-    ).toBe('/assets/catalog/word-01.webp');
+    ).toBe('/assets/engravings-v2/word-01.webp');
     expect(
       screen.getByRole('button', { name: 'Posłuchaj wymowy' })
     ).toBeTruthy();

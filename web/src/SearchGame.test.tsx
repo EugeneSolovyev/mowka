@@ -53,7 +53,7 @@ it('starts immediately, offers help, revisits a word and completes the round', a
     screen.getByRole('button', { name: 'książka — znalezione' })
   );
   await user.click(screen.getByRole('button', { name: 'jabłko — znalezione' }));
-  expect(screen.getByText('Kot odpoczywa na fotelu!')).toBeTruthy();
+  expect(screen.getByText('Kot czyta gazetę!')).toBeTruthy();
   await user.click(screen.getByRole('button', { name: 'Posłuchaj sylab' }));
   expect(screen.getByRole('button', { name: /Sylaba 1: ЯБ/ })).toBeTruthy();
 });
@@ -73,4 +73,31 @@ it('preserves round progress when exploring and supports zoom and scene switchin
   expect(screen.getByText(/ZADANIE · 1/)).toBeTruthy();
   await user.click(screen.getByRole('button', { name: /Wróć/ }));
   expect(close).toHaveBeenCalledOnce();
+});
+
+it('uses a single scene image with transparent, bounded hit areas', async () => {
+  const user = userEvent.setup();
+  const { container } = render(<SearchGame />);
+  expect(container.querySelector('.scene-art')?.getAttribute('src')).toBe(
+    searchScenes[0].image
+  );
+  expect(container.querySelectorAll('.search-object img')).toHaveLength(0);
+  await user.click(screen.getByRole('button', { name: 'Miasto' }));
+  expect(container.querySelector('.scene-art')?.getAttribute('src')).toBe(
+    searchScenes[1].image
+  );
+  for (const scene of searchScenes) {
+    expect(new Set(scene.objects.map(item => item.wordId)).size).toBe(
+      scene.objects.length
+    );
+    for (const item of scene.objects) {
+      if (!('polygon' in item)) continue;
+      const [x, y, width, height] = item.box;
+      for (const [px, py] of item.polygon ?? []) {
+        expect(px >= x && px <= x + width && py >= y && py <= y + height).toBe(
+          true
+        );
+      }
+    }
+  }
 });

@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-
 @font-face {
   font-family: 'Press Start 2P';
   src: url('/fonts/PressStart2P.ttf') format('truetype');
@@ -985,25 +983,6 @@ a:focus-visible {
   border: 1.5px solid #171b1b;
   border-radius: 10px;
 }
-.search-scene-actor {
-  position: absolute;
-  pointer-events: none;
-  z-index: 2;
-  font-size: clamp(20px, 4vw, 36px);
-  left: var(--to-x);
-  top: var(--to-y);
-  animation: search-arrive 1.2s ease-out both;
-}
-@keyframes search-arrive {
-  from {
-    left: var(--from-x);
-    top: var(--from-y);
-  }
-  to {
-    left: var(--to-x);
-    top: var(--to-y);
-  }
-}
 .search-found summary {
   cursor: pointer;
   font-weight: 700;
@@ -1042,10 +1021,5 @@ a:focus-visible {
   }
   .search-game .search-tabs button {
     padding: 6px 9px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .search-scene-actor {
-    animation: none;
   }
 }

@@ -248,5 +248,256 @@
     "id": "word-50",
     "ru": "АВТОБУС",
     "pl": "autobus"
+  },
+  {
+    "id": "word-51",
+    "ru": "ЛУК",
+    "pl": "cebula"
+  },
+  {
+    "id": "word-52",
+    "ru": "СУП",
+    "pl": "zupa"
+  },
+  {
+    "id": "word-53",
+    "ru": "СОЛЬ",
+    "pl": "sól"
+  },
+  {
+    "id": "word-54",
+    "ru": "САХАР",
+    "pl": "cukier"
+  },
+  {
+    "id": "word-55",
+    "ru": "ЧАШКА",
+    "pl": "filiżanka"
+  },
+  {
+    "id": "word-56",
+    "ru": "ЛОЖКА",
+    "pl": "łyżka"
+  },
+  {
+    "id": "word-57",
+    "ru": "ВИЛКА",
+    "pl": "widelec"
+  },
+  {
+    "id": "word-58",
+    "ru": "ТАРЕЛКА",
+    "pl": "talerz"
+  },
+  {
+    "id": "word-59",
+    "ru": "КАСТРЮЛЯ",
+    "pl": "garnek"
+  },
+  {
+    "id": "word-60",
+    "ru": "СКОВОРОДА",
+    "pl": "patelnia"
+  },
+  {
+    "id": "word-61",
+    "ru": "ПОГОДА",
+    "pl": "pogoda"
+  },
+  {
+    "id": "word-62",
+    "ru": "ПОПУГАЙ",
+    "pl": "papuga"
+  },
+  {
+    "id": "word-63",
+    "ru": "ПРОГУЛКА",
+    "pl": "spacer"
+  },
+  {
+    "id": "word-64",
+    "ru": "ДИВАН",
+    "pl": "kanapa"
+  },
+  {
+    "id": "word-65",
+    "ru": "КРЕСЛО",
+    "pl": "fotel"
+  },
+  {
+    "id": "word-66",
+    "ru": "КРОВАТЬ",
+    "pl": "łóżko"
+  },
+  {
+    "id": "word-67",
+    "ru": "ШКАФ",
+    "pl": "szafa"
+  },
+  {
+    "id": "word-68",
+    "ru": "ЗЕРКАЛО",
+    "pl": "lustro"
+  },
+  {
+    "id": "word-69",
+    "ru": "ПОДУШКА",
+    "pl": "poduszka"
+  },
+  {
+    "id": "word-70",
+    "ru": "ОДЕЯЛО",
+    "pl": "kołdra"
+  },
+  {
+    "id": "word-71",
+    "ru": "ПОЛОТЕНЦЕ",
+    "pl": "ręcznik"
+  },
+  {
+    "id": "word-72",
+    "ru": "МЫЛО",
+    "pl": "mydło"
+  },
+  {
+    "id": "word-73",
+    "ru": "ЩЁТКА",
+    "pl": "szczotka"
+  },
+  {
+    "id": "word-74",
+    "ru": "ЗОНТ",
+    "pl": "parasol"
+  },
+  {
+    "id": "word-75",
+    "ru": "СУМКА",
+    "pl": "torba"
+  },
+  {
+    "id": "word-76",
+    "ru": "КЛЮЧ",
+    "pl": "klucz"
+  },
+  {
+    "id": "word-77",
+    "ru": "ЗАМОЧЕК",
+    "pl": "kłódeczka"
+  },
+  {
+    "id": "word-78",
+    "ru": "УЛИЦА",
+    "pl": "ulica"
+  },
+  {
+    "id": "word-79",
+    "ru": "МАГАЗИН",
+    "pl": "sklep"
+  },
+  {
+    "id": "word-80",
+    "ru": "КАФЕ",
+    "pl": "kawiarnia"
+  },
+  {
+    "id": "word-81",
+    "ru": "ШКОЛА",
+    "pl": "szkoła"
+  },
+  {
+    "id": "word-82",
+    "ru": "БОЛЬНИЦА",
+    "pl": "szpital"
+  },
+  {
+    "id": "word-83",
+    "ru": "ПАРК",
+    "pl": "park"
+  },
+  {
+    "id": "word-84",
+    "ru": "МАШИНА",
+    "pl": "samochód"
+  },
+  {
+    "id": "word-85",
+    "ru": "ТРАМВАЙ",
+    "pl": "tramwaj"
+  },
+  {
+    "id": "word-86",
+    "ru": "МЕТРО",
+    "pl": "metro"
+  },
+  {
+    "id": "word-87",
+    "ru": "СВЕТОФОР",
+    "pl": "sygnalizator"
+  },
+  {
+    "id": "word-88",
+    "ru": "МОСТ",
+    "pl": "most"
+  },
+  {
+    "id": "word-89",
+    "ru": "ЗДАНИЕ",
+    "pl": "budynek"
+  },
+  {
+    "id": "word-90",
+    "ru": "ДЕВОЧКА",
+    "pl": "dziewczynka"
+  },
+  {
+    "id": "word-91",
+    "ru": "МАЛЬЧИК",
+    "pl": "chłopiec"
+  },
+  {
+    "id": "word-92",
+    "ru": "УЧИТЕЛЬ",
+    "pl": "nauczyciel"
+  },
+  {
+    "id": "word-93",
+    "ru": "ВРАЧ",
+    "pl": "lekarz"
+  },
+  {
+    "id": "word-94",
+    "ru": "МУЗЫКА",
+    "pl": "muzyka"
+  },
+  {
+    "id": "word-95",
+    "ru": "ГИТАРА",
+    "pl": "gitara"
+  },
+  {
+    "id": "word-96",
+    "ru": "ПИАНИНО",
+    "pl": "pianino"
+  },
+  {
+    "id": "word-97",
+    "ru": "ФОНТАН",
+    "pl": "fontanna"
+  },
+  {
+    "id": "word-98",
+    "ru": "ЗАМОК",
+    "pl": "zamek",
+    "stress": "за́мок"
+  },
+  {
+    "id": "word-99",
+    "ru": "МАЯК",
+    "pl": "latarnia morska"
+  },
+  {
+    "id": "word-100",
+    "ru": "ОЧКИ",
+    "pl": "okulary"
   }
 ]

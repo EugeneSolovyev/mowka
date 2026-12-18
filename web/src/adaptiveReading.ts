@@ -5,7 +5,7 @@ function catalogWord(id: string, alternatives: string[]): ReadingWord {
   const entry = catalog.find(word => word.id === id);
   if (!entry || !alternatives.includes(entry.pl))
     throw new Error('Invalid reading content');
-  return { ...entry, image: `/assets/catalog/${id}.webp`, alternatives };
+  return { ...entry, image: `/assets/engravings-v2/${id}.webp`, alternatives };
 }
 
 export const readingGroups = [
