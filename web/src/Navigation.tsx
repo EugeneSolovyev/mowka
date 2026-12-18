@@ -1,5 +1,5 @@
 export type Section =
-  'today' | 'practice' | 'catalog' | 'progress' | 'settings';
+  'today' | 'practice' | 'catalog' | 'alphabet' | 'progress' | 'settings';
 
 const items: {
   id: Section;
@@ -23,6 +23,11 @@ const items: {
     label: 'Słownik',
     accessible: 'Słownik w obrazkach · 50',
     icon: 'M3 3h8v8H3z M14 3h7v8h-7z M3 14h8v7H3z M14 14h7v7h-7z',
+  },
+  {
+    id: 'alphabet',
+    label: 'Alfabet',
+    icon: 'M3 19 9 5l6 14 M5 15h8 M17 8h4v11h-4',
   },
   { id: 'progress', label: 'Postęp', icon: 'M5 20v-6 M12 20V5 M19 20V9' },
   {

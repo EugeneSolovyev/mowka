@@ -1,0 +1,299 @@
+[
+  {
+    "letter": "А",
+    "example": "апельсин",
+    "polish": "pomarańcza",
+    "name": "а",
+    "image": "/assets/catalog/word-49.webp",
+    "exampleAudio": "/assets/audio/catalog/word-49.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Б",
+    "example": "банан",
+    "polish": "banan",
+    "name": "бэ",
+    "image": "/assets/catalog/word-48.webp",
+    "exampleAudio": "/assets/audio/catalog/word-48.mp3",
+    "note": ""
+  },
+  {
+    "letter": "В",
+    "example": "вода",
+    "polish": "woda",
+    "name": "вэ",
+    "image": "/assets/catalog/word-10.webp",
+    "exampleAudio": "/assets/audio/catalog/word-10.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Г",
+    "example": "гриб",
+    "polish": "grzyb",
+    "name": "гэ",
+    "image": "/assets/alphabet/letter-04.webp",
+    "exampleAudio": "/assets/audio/alphabet/example-04.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Д",
+    "example": "дом",
+    "polish": "dom",
+    "name": "дэ",
+    "image": "/assets/catalog/word-04.webp",
+    "exampleAudio": "/assets/audio/catalog/word-04.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Е",
+    "example": "ель",
+    "polish": "świerk",
+    "name": "е",
+    "image": "/assets/alphabet/letter-06.webp",
+    "exampleAudio": "/assets/audio/alphabet/example-06.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Ё",
+    "example": "ёж",
+    "polish": "jeż",
+    "name": "ё",
+    "image": "/assets/alphabet/letter-07.webp",
+    "exampleAudio": "/assets/audio/alphabet/example-07.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Ж",
+    "example": "жук",
+    "polish": "żuk",
+    "name": "жэ",
+    "image": "/assets/alphabet/letter-08.webp",
+    "exampleAudio": "/assets/audio/alphabet/example-08.mp3",
+    "note": ""
+  },
+  {
+    "letter": "З",
+    "example": "звезда",
+    "polish": "gwiazda",
+    "name": "зэ",
+    "image": "/assets/catalog/word-33.webp",
+    "exampleAudio": "/assets/audio/catalog/word-33.mp3",
+    "note": ""
+  },
+  {
+    "letter": "И",
+    "example": "игла",
+    "polish": "igła",
+    "name": "и",
+    "image": "/assets/alphabet/letter-10.webp",
+    "exampleAudio": "/assets/audio/alphabet/example-10.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Й",
+    "example": "йогурт",
+    "polish": "jogurt",
+    "name": "краткое и",
+    "image": "/assets/alphabet/letter-11.webp",
+    "exampleAudio": "/assets/audio/alphabet/example-11.mp3",
+    "note": ""
+  },
+  {
+    "letter": "К",
+    "example": "кот",
+    "polish": "kot",
+    "name": "ка",
+    "image": "/assets/catalog/word-01.webp",
+    "exampleAudio": "/assets/audio/catalog/word-01.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Л",
+    "example": "луна",
+    "polish": "księżyc",
+    "name": "эль",
+    "image": "/assets/catalog/word-32.webp",
+    "exampleAudio": "/assets/audio/catalog/word-32.mp3",
+    "note": ""
+  },
+  {
+    "letter": "М",
+    "example": "мама",
+    "polish": "mama",
+    "name": "эм",
+    "image": "/assets/catalog/word-02.webp",
+    "exampleAudio": "/assets/audio/catalog/word-02.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Н",
+    "example": "нос",
+    "polish": "nos",
+    "name": "эн",
+    "image": "/assets/alphabet/letter-15.webp",
+    "exampleAudio": "/assets/audio/alphabet/example-15.mp3",
+    "note": ""
+  },
+  {
+    "letter": "О",
+    "example": "окно",
+    "polish": "okno",
+    "name": "о",
+    "image": "/assets/catalog/word-14.webp",
+    "exampleAudio": "/assets/audio/catalog/word-14.mp3",
+    "note": ""
+  },
+  {
+    "letter": "П",
+    "example": "поезд",
+    "polish": "pociąg",
+    "name": "пэ",
+    "image": "/assets/catalog/word-23.webp",
+    "exampleAudio": "/assets/audio/catalog/word-23.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Р",
+    "example": "рыба",
+    "polish": "ryba",
+    "name": "эр",
+    "image": "/assets/catalog/word-34.webp",
+    "exampleAudio": "/assets/audio/catalog/word-34.mp3",
+    "note": ""
+  },
+  {
+    "letter": "С",
+    "example": "собака",
+    "polish": "pies",
+    "name": "эс",
+    "image": "/assets/catalog/word-03.webp",
+    "exampleAudio": "/assets/audio/catalog/word-03.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Т",
+    "example": "телефон",
+    "polish": "telefon",
+    "name": "тэ",
+    "image": "/assets/catalog/word-16.webp",
+    "exampleAudio": "/assets/audio/catalog/word-16.mp3",
+    "note": ""
+  },
+  {
+    "letter": "У",
+    "example": "ухо",
+    "polish": "ucho",
+    "name": "у",
+    "image": "/assets/alphabet/letter-21.webp",
+    "exampleAudio": "/assets/audio/alphabet/example-21.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Ф",
+    "example": "фонарь",
+    "polish": "latarka",
+    "name": "эф",
+    "image": "/assets/alphabet/letter-22.webp",
+    "exampleAudio": "/assets/audio/alphabet/example-22.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Х",
+    "example": "хлеб",
+    "polish": "chleb",
+    "name": "ха",
+    "image": "/assets/catalog/word-08.webp",
+    "exampleAudio": "/assets/audio/catalog/word-08.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Ц",
+    "example": "цветок",
+    "polish": "kwiat",
+    "name": "цэ",
+    "image": "/assets/catalog/word-28.webp",
+    "exampleAudio": "/assets/audio/catalog/word-28.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Ч",
+    "example": "чай",
+    "polish": "herbata",
+    "name": "че",
+    "image": "/assets/catalog/word-06.webp",
+    "exampleAudio": "/assets/audio/catalog/word-06.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Ш",
+    "example": "шарф",
+    "polish": "szalik",
+    "name": "ша",
+    "image": "/assets/alphabet/letter-26.webp",
+    "exampleAudio": "/assets/audio/alphabet/example-26.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Щ",
+    "example": "щука",
+    "polish": "szczupak",
+    "name": "ща",
+    "image": "/assets/alphabet/letter-27.webp",
+    "exampleAudio": "/assets/audio/alphabet/example-27.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Ъ",
+    "example": "подъезд",
+    "polish": "wejście do klatki",
+    "name": "твёрдый знак",
+    "image": "/assets/alphabet/letter-28.webp",
+    "exampleAudio": "/assets/audio/alphabet/example-28.mp3",
+    "note": "Znak twardy nie ma własnego dźwięku. Po przedrostku zakończonym spółgłoską oddziela ją od е, ё, ю, я. W подъезд pomaga zachować dźwięk j przed е."
+  },
+  {
+    "letter": "Ы",
+    "example": "сыр",
+    "polish": "ser",
+    "name": "ы",
+    "image": "/assets/catalog/word-44.webp",
+    "exampleAudio": "/assets/audio/catalog/word-44.mp3",
+    "note": "Ы to samogłoska. Brzmi podobnie do polskiego y, choć nie zawsze identycznie. W rodzimych rosyjskich słowach zwykle nie stoi na początku. Posłuchaj jej w słowie сыр."
+  },
+  {
+    "letter": "Ь",
+    "example": "дверь",
+    "polish": "drzwi",
+    "name": "мягкий знак",
+    "image": "/assets/catalog/word-13.webp",
+    "exampleAudio": "/assets/audio/catalog/word-13.mp3",
+    "note": "Znak miękki nie ma własnego dźwięku. Często zmiękcza poprzednią spółgłoskę, jak w дверь. Może też rozdzielać spółgłoskę i samogłoskę, jak w вьюга."
+  },
+  {
+    "letter": "Э",
+    "example": "экран",
+    "polish": "ekran",
+    "name": "э",
+    "image": "/assets/alphabet/letter-31.webp",
+    "exampleAudio": "/assets/audio/alphabet/example-31.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Ю",
+    "example": "юла",
+    "polish": "bączek",
+    "name": "ю",
+    "image": "/assets/alphabet/letter-32.webp",
+    "exampleAudio": "/assets/audio/alphabet/example-32.mp3",
+    "note": ""
+  },
+  {
+    "letter": "Я",
+    "example": "яблоко",
+    "polish": "jabłko",
+    "name": "я",
+    "image": "/assets/catalog/word-07.webp",
+    "exampleAudio": "/assets/audio/catalog/word-07.mp3",
+    "note": ""
+  }
+]

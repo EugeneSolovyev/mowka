@@ -734,3 +734,91 @@ a:focus-visible {
 .guided-audio p {
   margin: 0;
 }
+
+.bottom-nav {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.alphabet-grid,
+.letter-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+  gap: 8px;
+}
+.alphabet-tile {
+  border: 1.5px solid #101515;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px;
+  min-height: 82px;
+}
+.alphabet-tile.active {
+  background: #c6d9d4;
+}
+.alphabet-tile .word-audio,
+.letter-row .word-audio {
+  margin: 0;
+}
+.alphabet-tile .word-audio button,
+.letter-row .word-audio button {
+  font-family: 'Press Start 2P', Manrope, sans-serif;
+  font-size: 19px;
+}
+.alphabet-detail {
+  margin-bottom: 16px;
+}
+.alphabet-detail > span {
+  display: block;
+}
+.guided-letters {
+  margin-bottom: 24px;
+}
+.letter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.alphabet-image {
+  display: block;
+  width: min(100%, 240px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  align-self: center;
+  border-radius: 12px;
+}
+.alphabet-example {
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+.alphabet-example mark {
+  color: #101515;
+  background: #b7d2ca;
+  border-radius: 3px;
+}
+.alphabet-note {
+  max-width: 48ch;
+  line-height: 1.5;
+}
+.alphabet-grid {
+  grid-template-columns: repeat(auto-fit, minmax(82px, 1fr));
+}
+.alphabet-tile .word-audio {
+  width: 100%;
+}
+.alphabet-tile .word-audio button {
+  width: 100%;
+  height: auto;
+  padding: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+}
+.alphabet-tile .word-audio img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 7px;
+}

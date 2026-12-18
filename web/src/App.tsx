@@ -3,7 +3,8 @@ import { PilotCheck } from './Pilot';
 import Catalog from './Catalog';
 import ReadingPractice from './ReadingPractice';
 import Navigation, { type Section } from './Navigation';
-import WordAudio from './WordAudio';
+import Alphabet from './Alphabet';
+import WordLetters from './WordLetters';
 import { readHistory } from './adaptiveReading';
 import content from '../../Content/fixtures/cyrillic-basics.json';
 
@@ -123,6 +124,9 @@ export default function App() {
       <main className="layout">
         {section === 'practice' && (
           <ReadingPractice onClose={() => navigate('today')} />
+        )}
+        {section === 'alphabet' && (
+          <Alphabet speed={speed === 'slow' ? 0.75 : 1} />
         )}
         {section === 'catalog' && (
           <Catalog speed={speed === 'slow' ? 0.75 : 1} />
@@ -252,16 +256,11 @@ export default function App() {
                     <span>{mama.polishMeaning} · brzmi podobnie po polsku</span>
                   </div>
                 </div>
-                <div className="guided-audio">
-                  <WordAudio
-                    src="/assets/audio/catalog/word-02.mp3"
-                    speed={speed === 'slow' ? 0.75 : 1}
-                  />
-                  <p>
-                    Posłuchaj słowa. М brzmi jak m, a А jak a. Połącz dźwięki:
-                    ma-ma.
-                  </p>
-                </div>
+                <WordLetters
+                  word={mama.russian}
+                  audio="/assets/audio/catalog/word-02.mp3"
+                  speed={speed === 'slow' ? 0.75 : 1}
+                />
                 <button className="primary" onClick={() => advance(2)}>
                   Czytam dalej <span aria-hidden="true">↗</span>
                 </button>
@@ -321,15 +320,11 @@ export default function App() {
                     <span>{kot.polishMeaning} · te same trzy dźwięki</span>
                   </div>
                 </div>
-                <div className="guided-audio">
-                  <WordAudio
-                    src="/assets/audio/catalog/word-01.mp3"
-                    speed={speed === 'slow' ? 0.75 : 1}
-                  />
-                  <p>
-                    Posłuchaj słowa. К = k, О = o, Т = t. Połącz dźwięki: kot.
-                  </p>
-                </div>
+                <WordLetters
+                  word={kot.russian}
+                  audio="/assets/audio/catalog/word-01.mp3"
+                  speed={speed === 'slow' ? 0.75 : 1}
+                />
                 <button className="primary" onClick={() => advance(4)}>
                   Ułóż słowo <span aria-hidden="true">↗</span>
                 </button>
