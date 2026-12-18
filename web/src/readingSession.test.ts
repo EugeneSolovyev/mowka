@@ -13,6 +13,9 @@ describe('word assembly', () => {
     const assembled = { ...state, selected };
     expect(builtWord(assembled)).toBe('МАМА');
     expect(checkBuild(assembled, 'МАМА').feedback).toBe('correct');
-    expect(checkBuild({ ...state, selected: [...selected].reverse() }, 'МАМА').feedback).toBe('retry');
+    expect(
+      checkBuild({ ...state, selected: [...selected].reverse() }, 'МАМА')
+        .feedback
+    ).toBe('retry');
   });
 });

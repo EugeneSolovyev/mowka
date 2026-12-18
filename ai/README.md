@@ -17,9 +17,9 @@
 
 | Изменение | Проверка |
 | --- | --- |
-| Веб-код | `npm run typecheck`, `npm test`, `npm run build` в `web/`; lint, когда команда появится |
+| Веб-код | `npm run check` в `web/` — typecheck, lint, формат, тесты с покрытием и сборка |
 | Контент и требования | `python3 Scripts/validate_repository.py`; fixture и traceability |
 | Swift-модули | `swift test` в доступной среде Xcode/SwiftPM |
 | UI | Ручной проход на телефоне и десктопе, клавиатура, screen reader, reduced motion |
 
-Нет автоматически действующих Claude Code hooks или CI-гейтов. Зелёный отчёт означает только реально запущенные проверки.
+GitHub Actions запускает веб-проверки и валидатор на push и pull request. Локально используется та же команда `npm run check`. Агентные хуки не настроены.

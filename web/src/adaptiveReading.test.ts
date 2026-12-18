@@ -1,6 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { appendSession, letterMap, readingGroups, recommendLevel, repeatedPair } from './adaptiveReading';
-import { builtWord, checkBuild, createBuild, firstMismatch } from './readingSession';
+import {
+  appendSession,
+  letterMap,
+  readingGroups,
+  recommendLevel,
+  repeatedPair,
+} from './adaptiveReading';
+import {
+  builtWord,
+  checkBuild,
+  createBuild,
+  firstMismatch,
+} from './readingSession';
 
 describe('adaptive reading', () => {
   it('respects self assessment and diagnostic results', () => {
@@ -34,8 +45,23 @@ describe('adaptive reading', () => {
     expect(repeatedPair(['КТ'], 'КОТ')).toBeUndefined();
   });
   it('counts distinct unassisted words in the letter map', () => {
-    const result = { id: 'word-02', correct: true, hinted: false, mistakes: 0, skipped: false };
-    expect(letterMap([result, result, { ...result, id: 'word-01', hinted: true }]))
-      .toEqual([{ letter: 'А', words: 1 }, { letter: 'М', words: 1 }]);
+    const result = {
+      id: 'word-02',
+      correct: true,
+      hinted: false,
+      mistakes: 0,
+      skipped: false,
+    };
+    expect(
+      letterMap([
+        result,
+        result,
+        { ...result, id: 'word-01', hinted: true },
+        { ...result, id: 'word-04', evidence: 'assembly' },
+      ])
+    ).toEqual([
+      { letter: 'А', words: 1 },
+      { letter: 'М', words: 1 },
+    ]);
   });
 });

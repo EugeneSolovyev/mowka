@@ -16,3 +16,5 @@ web/.vercel/
 .vercel/
 .vercel
 .env*
+
+web/coverage/
