@@ -1,5 +1,11 @@
 export type Section =
-  'today' | 'practice' | 'catalog' | 'alphabet' | 'progress' | 'settings';
+  | 'today'
+  | 'practice'
+  | 'catalog'
+  | 'alphabet'
+  | 'search'
+  | 'progress'
+  | 'settings';
 
 const items: {
   id: Section;
@@ -28,6 +34,11 @@ const items: {
     id: 'alphabet',
     label: 'Alfabet',
     icon: 'M3 19 9 5l6 14 M5 15h8 M17 8h4v11h-4',
+  },
+  {
+    id: 'search',
+    label: 'Szukaj',
+    icon: 'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M15 15l6 6',
   },
   { id: 'progress', label: 'Postęp', icon: 'M5 20v-6 M12 20V5 M19 20V9' },
   {

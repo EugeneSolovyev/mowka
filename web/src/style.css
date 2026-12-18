@@ -736,7 +736,7 @@ a:focus-visible {
 }
 
 .bottom-nav {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 .alphabet-grid,
 .letter-row {
@@ -821,4 +821,231 @@ a:focus-visible {
   aspect-ratio: 1;
   object-fit: contain;
   border-radius: 7px;
+}
+
+/* Focused search game */
+.search-shell {
+  max-width: 1100px;
+  padding-bottom: 0;
+}
+.search-game {
+  padding: 12px clamp(8px, 2vw, 24px) 28px;
+}
+.search-header,
+.search-controls,
+.search-tabs,
+.search-prompt,
+.search-word-actions,
+.syllable-parts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.search-header {
+  margin-bottom: 12px;
+}
+.search-header h1 {
+  font-size: clamp(20px, 4vw, 32px);
+  line-height: 1.25;
+  margin: 0;
+  flex: 1;
+}
+.search-header > span {
+  font-weight: 800;
+  white-space: nowrap;
+}
+.search-controls {
+  justify-content: space-between;
+}
+.search-tabs {
+  gap: 4px;
+}
+.search-game button:not(.search-object):not(.word-audio button) {
+  min-height: 42px;
+  border: 1.5px solid #171b1b;
+  background: #edf3f0;
+  color: #101515;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+}
+.search-tabs button[aria-pressed='true'] {
+  background: #171b1b !important;
+  color: white !important;
+}
+.search-prompt {
+  margin: 12px 0 6px;
+  padding: 8px 12px;
+  background: #e8f0ed;
+  border: 1.5px solid #171b1b;
+  border-radius: 10px;
+}
+.search-prompt > .eyebrow {
+  width: 100%;
+}
+.search-prompt .word-audio {
+  margin: 0;
+}
+.search-prompt .word-audio button,
+.search-word-actions .word-audio button {
+  width: auto;
+  min-height: 42px;
+  height: auto;
+  border: 1.5px solid #171b1b;
+  padding: 8px 12px;
+  background: #183e32;
+  color: white;
+  font-weight: 700;
+}
+.search-hint {
+  font-weight: 700;
+}
+.search-game .search-zoom {
+  display: block;
+  margin: 6px 0 6px auto;
+  font-size: 13px;
+  min-height: 36px !important;
+}
+.search-viewport {
+  overflow: auto;
+  border: 2px solid #171b1b;
+  border-radius: 10px;
+}
+.search-scene {
+  position: relative;
+  aspect-ratio: 3 / 2;
+}
+.search-scene img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.search-object {
+  position: absolute;
+  border: 2px solid transparent;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+.search-object:hover,
+.search-object:focus-visible {
+  border-color: #111;
+  background: #fff3;
+}
+.search-object.found {
+  border: 2px dashed #fff;
+  background: #132d2840;
+}
+.search-object span {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: white;
+  background: #183e32;
+  padding: 0 4px;
+}
+.search-latest {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  color: white;
+  background: #183e32;
+  border-radius: 8px;
+  font-weight: 800;
+}
+.search-word-actions {
+  margin-top: 8px;
+}
+.search-word-actions .word-audio {
+  margin: 0;
+}
+.syllable-help {
+  margin: 0;
+}
+.syllable-parts {
+  margin-top: 8px;
+}
+.syllable-parts .word-audio {
+  margin: 0;
+}
+.syllable-parts .word-audio button {
+  width: auto;
+  min-width: 42px;
+  border: 1px solid;
+}
+.search-event,
+.search-found {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1.5px solid #171b1b;
+  border-radius: 10px;
+}
+.search-scene-actor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  font-size: clamp(20px, 4vw, 36px);
+  left: var(--to-x);
+  top: var(--to-y);
+  animation: search-arrive 1.2s ease-out both;
+}
+@keyframes search-arrive {
+  from {
+    left: var(--from-x);
+    top: var(--from-y);
+  }
+  to {
+    left: var(--to-x);
+    top: var(--to-y);
+  }
+}
+.search-found summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.search-found ol {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+.search-found li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #171b1b;
+  padding: 6px;
+}
+.search-found .word-audio {
+  margin: 0 0 0 auto;
+}
+@media (max-width: 480px) {
+  .bottom-nav {
+    width: calc(100% - 12px);
+    gap: 0;
+    padding: 3px;
+  }
+  .bottom-nav button {
+    min-height: 50px;
+    font-size: 10px;
+  }
+  .bottom-nav svg {
+    width: 20px;
+    height: 20px;
+  }
+  .search-game {
+    padding: 8px 8px 20px;
+  }
+  .search-game .search-tabs button {
+    padding: 6px 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-scene-actor {
+    animation: none;
+  }
 }

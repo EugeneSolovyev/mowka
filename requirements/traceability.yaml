@@ -35,3 +35,12 @@ webPrototype:
     limitations:
       - no_audio_or_speech_exercise
       - no_full_ios_ui_test
+  searchGame:
+    fixture: web/src/searchScenes.ts
+    test: web/src/SearchGame.test.tsx
+    covers:
+      - PP-004: contextual_word_exposure
+    limitations:
+      - search_does_not_measure_independent_reading
+      - no_speech_recognition
+      - artwork_and_language_review_pending

@@ -4,6 +4,7 @@ import Catalog from './Catalog';
 import ReadingPractice from './ReadingPractice';
 import Navigation, { type Section } from './Navigation';
 import Alphabet from './Alphabet';
+import SearchGame from './SearchGame';
 import WordLetters from './WordLetters';
 import { readHistory } from './adaptiveReading';
 import content from '../../Content/fixtures/cyrillic-basics.json';
@@ -104,26 +105,38 @@ export default function App() {
   const buildIsComplete = selectedTileIds.length === tiles.length;
 
   return (
-    <div className="site-shell">
-      <header className="topbar">
-        <a
-          className="brand"
-          href="/"
-          onClick={e => {
-            e.preventDefault();
-            navigate('today');
-          }}
-          aria-label="Mówka — początek"
-        >
-          ✳ mówka
-        </a>
-        <span className="top-note">
-          PL <span aria-hidden="true">↗</span> RU
-        </span>
-      </header>
+    <div
+      className={
+        section === 'search' ? 'site-shell search-shell' : 'site-shell'
+      }
+    >
+      {section !== 'search' && (
+        <header className="topbar">
+          <a
+            className="brand"
+            href="/"
+            onClick={e => {
+              e.preventDefault();
+              navigate('today');
+            }}
+            aria-label="Mówka — początek"
+          >
+            ✳ mówka
+          </a>
+          <span className="top-note">
+            PL <span aria-hidden="true">↗</span> RU
+          </span>
+        </header>
+      )}
       <main className="layout">
         {section === 'practice' && (
           <ReadingPractice onClose={() => navigate('today')} />
+        )}
+        {section === 'search' && (
+          <SearchGame
+            speed={speed === 'slow' ? 0.75 : 1}
+            onClose={() => navigate('today')}
+          />
         )}
         {section === 'alphabet' && (
           <Alphabet speed={speed === 'slow' ? 0.75 : 1} />
@@ -561,7 +574,9 @@ export default function App() {
           </section>
         )}
       </main>
-      <Navigation section={section} onChange={navigate} />
+      {section !== 'search' && (
+        <Navigation section={section} onChange={navigate} />
+      )}
     </div>
   );
 }

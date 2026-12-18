@@ -2,6 +2,23 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 let activeAudio: HTMLAudioElement | null = null;
 
+export function playWord(
+  src: string,
+  speed = 1
+): {
+  element: HTMLAudioElement;
+  playback: Promise<void>;
+} {
+  const element = new Audio(src);
+  element.playbackRate = speed;
+  if (activeAudio) activeAudio.pause();
+  activeAudio = element;
+  element.onended = () => {
+    if (activeAudio === element) activeAudio = null;
+  };
+  return { element, playback: element.play() };
+}
+
 export default function WordAudio({
   src,
   speed = 1,
